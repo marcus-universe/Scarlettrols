@@ -1,0 +1,196 @@
+/*
+ * Ayu (Dark, Mirage, Light) by Ike Ku / dempfi
+ * Palette sources:
+ * https://raw.githubusercontent.com/ayu-theme/ayu-colors/master/themes/dark.yaml
+ * https://raw.githubusercontent.com/ayu-theme/ayu-colors/master/themes/mirage.yaml
+ * https://raw.githubusercontent.com/ayu-theme/ayu-colors/master/themes/light.yaml
+ * Surfaces are surface.sunk/base/lift, ui.panel.bg, ui.popup.bg, editor.line and
+ * ui.line; accents are the base "palette:" colours (green, orange, blue, red,
+ * yellow), --ring is common.accent.tint. Upstream defines text and line colours
+ * with alpha (editor.fg, ui.fg, ui.line); they are flattened onto the background
+ * here, and borders/inputs/muted text use a higher alpha than upstream to reach
+ * the required contrast. Ayu Dark: surface.sunk is "base -L0.1" upstream and is
+ * approximated (base darkened 30 %).
+ */
+[data-theme="ayu-dark"] {
+	/* shadcn-svelte tokens */
+	--background: #10141c;
+	--foreground: #bfbdb6;
+	--card: #161a24;
+	--card-foreground: #bfbdb6;
+	--popover: #1b1f29;
+	--popover-foreground: #bfbdb6;
+	--primary: #aad94c;
+	--primary-foreground: #0d1017;
+	--secondary: #1b1f29;
+	--secondary-foreground: #bfbdb6;
+	--muted: #1b1f29;
+	--muted-foreground: #8592af;
+	--accent: #1b1f29;
+	--accent-foreground: #bfbdb6;
+	--destructive: #f07178;
+	--border: #2a313c;
+	--input: #3f4853;
+	--ring: #e6b450;
+
+	/* app surfaces */
+	--bar: #141821;
+	--statusbar: #090b10;
+	--surface: #0d1017;
+	--surface-foreground: #bfbdb6;
+	--subtle-foreground: #5c657b;
+
+	/* accents */
+	--inputs: #ff8f40;
+	--inputs-foreground: #0d1017;
+	--routing: #aad94c;
+	--routing-foreground: #0d1017;
+	--info: #59c2ff;
+	--info-foreground: #0d1017;
+	--mute: #f07178;
+	--mute-foreground: #0d1017;
+	--solo: #ffb454;
+	--solo-foreground: #0d1017;
+	--pressed: #bfbdb6;
+	--pressed-foreground: #0d1017;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #090b10;
+	--meter-ok: #aad94c;
+	--meter-warn: #ffb454;
+	--meter-clip: #f07178;
+	--meter-clip-idle: #3c2127;
+	--meter-peak: #bfbdb6;
+
+	/* faders */
+	--fader-cap: #bfbdb6;
+	--fader-cap-line: #5c657b;
+	--fader-cap-border: #8592af;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.76;
+	--cable-c: 0.17;
+}
+
+[data-theme="ayu-mirage"] {
+	/* shadcn-svelte tokens */
+	--background: #1f2430;
+	--foreground: #cccac2;
+	--card: #282e3b;
+	--card-foreground: #cccac2;
+	--popover: #303745;
+	--popover-foreground: #cccac2;
+	--primary: #d5ff80;
+	--primary-foreground: #181c26;
+	--secondary: #303745;
+	--secondary-foreground: #cccac2;
+	--muted: #303745;
+	--muted-foreground: #94a0b5;
+	--accent: #303745;
+	--accent-foreground: #cccac2;
+	--destructive: #f28779;
+	--border: #3d4554;
+	--input: #525d6d;
+	--ring: #ffcc66;
+
+	/* app surfaces */
+	--bar: #242936;
+	--statusbar: #181c26;
+	--surface: #1c212c;
+	--surface-foreground: #cccac2;
+	--subtle-foreground: #707a8c;
+
+	/* accents */
+	--inputs: #ffa659;
+	--inputs-foreground: #181c26;
+	--routing: #d5ff80;
+	--routing-foreground: #181c26;
+	--info: #73d0ff;
+	--info-foreground: #181c26;
+	--mute: #f28779;
+	--mute-foreground: #181c26;
+	--solo: #ffcd66;
+	--solo-foreground: #181c26;
+	--pressed: #cccac2;
+	--pressed-foreground: #181c26;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #181c26;
+	--meter-ok: #d5ff80;
+	--meter-warn: #ffcd66;
+	--meter-clip: #f28779;
+	--meter-clip-idle: #483438;
+	--meter-peak: #cccac2;
+
+	/* faders */
+	--fader-cap: #cccac2;
+	--fader-cap-line: #707a8c;
+	--fader-cap-border: #94a0b5;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.78;
+	--cable-c: 0.17;
+}
+
+[data-theme="ayu-light"] {
+	/* shadcn-svelte tokens */
+	--background: #fcfcfc;
+	--foreground: #5c6166;
+	--card: #f8f9fa;
+	--card-foreground: #5c6166;
+	--popover: #ffffff;
+	--popover-foreground: #5c6166;
+	--primary: #86b300;
+	--primary-foreground: #0d1017;
+	--secondary: #ffffff;
+	--secondary-foreground: #5c6166;
+	--muted: #ebeef0;
+	--muted-foreground: #697381;
+	--accent: #ebeef0;
+	--accent-foreground: #5c6166;
+	--destructive: #f07171;
+	--border: #d0d5db;
+	--input: #b5bec7;
+	--ring: #f29718;
+
+	/* app surfaces */
+	--bar: #fafafa;
+	--statusbar: #ebeef0;
+	--surface: #ebeef0;
+	--surface-foreground: #5c6166;
+	--subtle-foreground: #8a939f;
+
+	/* accents */
+	--inputs: #fa8532;
+	--inputs-foreground: #0d1017;
+	--routing: #86b300;
+	--routing-foreground: #0d1017;
+	--info: #22a4e6;
+	--info-foreground: #0d1017;
+	--mute: #f07171;
+	--mute-foreground: #0d1017;
+	--solo: #eba400;
+	--solo-foreground: #0d1017;
+	--pressed: #5c6166;
+	--pressed-foreground: #ffffff;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #ebeef0;
+	--meter-ok: #86b300;
+	--meter-warn: #eba400;
+	--meter-clip: #f07171;
+	--meter-clip-idle: #ecd2d4;
+	--meter-peak: #5c6166;
+
+	/* faders */
+	--fader-cap: #ffffff;
+	--fader-cap-line: #8a939f;
+	--fader-cap-border: #b5bec7;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.55;
+	--cable-c: 0.17;
+}

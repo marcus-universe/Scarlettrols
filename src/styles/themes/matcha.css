@@ -1,0 +1,256 @@
+/*
+ * Matcha (dark sea, aliz, azul, pueril) GTK theme by vinceliuice
+ * Palette source: https://raw.githubusercontent.com/vinceliuice/Matcha-gtk-theme/master/src/gtk/sass/_colors.scss
+ * From upstream: $bg_color (background), $base_color (card), $fg_color,
+ * $text_color, $dark_sidebar_bg (muted), $selected_bg_color (primary, ring =
+ * $link_color = lighten 20 %), $warning_color (inputs), $error_color (mute),
+ * #3498db (info), $success_color #2eb398 / pueril #97bb72 (routing).
+ * Derived with the Sass functions upstream uses itself: surface = darken(bg, 3 %)
+ * (= $header_bg), statusbar/meter-track = darken(bg, 6 %), popover =
+ * lighten(base, 3 %) (= $osd_button_bg), border/input = lighten(sidebar, 6/14 %).
+ * Matcha defines no yellow: --solo (#ffd23f) and --meter-warn (#e8c13a) are the
+ * Focusrite theme's values, not Matcha colours.
+ */
+[data-theme="matcha-sea"] {
+	/* shadcn-svelte tokens */
+	--background: #1b2224;
+	--foreground: #ccd7d4;
+	--card: #222b2e;
+	--card-foreground: #ccd7d4;
+	--popover: #293337;
+	--popover-foreground: #ccd7d4;
+	--primary: #2eb398;
+	--primary-foreground: #0e1113;
+	--secondary: #293337;
+	--secondary-foreground: #ccd7d4;
+	--muted: #303b3e;
+	--muted-foreground: #abb9b6;
+	--accent: #303b3e;
+	--accent-foreground: #ccd7d4;
+	--destructive: #fc4138;
+	--border: #3d4b4f;
+	--input: #4f6166;
+	--ring: #6ddac4;
+
+	/* app surfaces */
+	--bar: #1e2629;
+	--statusbar: #0e1113;
+	--surface: #141a1b;
+	--surface-foreground: #ccd7d4;
+	--subtle-foreground: #747c7c;
+
+	/* accents */
+	--inputs: #f27835;
+	--inputs-foreground: #0e1113;
+	--routing: #2eb398;
+	--routing-foreground: #0e1113;
+	--info: #3498db;
+	--info-foreground: #0e1113;
+	--mute: #fc4138;
+	--mute-foreground: #0e1113;
+	--solo: #ffd23f;
+	--solo-foreground: #0e1113;
+	--pressed: #ccd7d4;
+	--pressed-foreground: #0e1113;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #0e1113;
+	--meter-ok: #2eb398;
+	--meter-warn: #e8c13a;
+	--meter-clip: #fc4138;
+	--meter-clip-idle: #421c1b;
+	--meter-peak: #ccd7d4;
+
+	/* faders */
+	--fader-cap: #ccd7d4;
+	--fader-cap-line: #747c7c;
+	--fader-cap-border: #abb9b6;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.74;
+	--cable-c: 0.17;
+}
+
+[data-theme="matcha-aliz"] {
+	/* shadcn-svelte tokens */
+	--background: #222222;
+	--foreground: #cbbfbf;
+	--card: #262626;
+	--card-foreground: #cbbfbf;
+	--popover: #2e2e2e;
+	--popover-foreground: #cbbfbf;
+	--primary: #f0544c;
+	--primary-foreground: #131313;
+	--secondary: #2e2e2e;
+	--secondary-foreground: #cbbfbf;
+	--muted: #363636;
+	--muted-foreground: #b5abab;
+	--accent: #363636;
+	--accent-foreground: #cbbfbf;
+	--destructive: #fc4138;
+	--border: #454545;
+	--input: #5a5a5a;
+	--ring: #f8aeaa;
+
+	/* app surfaces */
+	--bar: #242424;
+	--statusbar: #131313;
+	--surface: #1a1a1a;
+	--surface-foreground: #cbbfbf;
+	--subtle-foreground: #767070;
+
+	/* accents */
+	--inputs: #f27835;
+	--inputs-foreground: #131313;
+	--routing: #2eb398;
+	--routing-foreground: #131313;
+	--info: #3498db;
+	--info-foreground: #131313;
+	--mute: #fc4138;
+	--mute-foreground: #131313;
+	--solo: #ffd23f;
+	--solo-foreground: #131313;
+	--pressed: #cbbfbf;
+	--pressed-foreground: #131313;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #131313;
+	--meter-ok: #2eb398;
+	--meter-warn: #e8c13a;
+	--meter-clip: #fc4138;
+	--meter-clip-idle: #461d1b;
+	--meter-peak: #cbbfbf;
+
+	/* faders */
+	--fader-cap: #cbbfbf;
+	--fader-cap-line: #767070;
+	--fader-cap-border: #b5abab;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.74;
+	--cable-c: 0.17;
+}
+
+[data-theme="matcha-azul"] {
+	/* shadcn-svelte tokens */
+	--background: #1b1d24;
+	--foreground: #bbc3c8;
+	--card: #22252c;
+	--card-foreground: #bbc3c8;
+	--popover: #292c35;
+	--popover-foreground: #bbc3c8;
+	--primary: #3498db;
+	--primary-foreground: #0e0f13;
+	--secondary: #292c35;
+	--secondary-foreground: #bbc3c8;
+	--muted: #30343e;
+	--muted-foreground: #afb4ba;
+	--accent: #30343e;
+	--accent-foreground: #bbc3c8;
+	--destructive: #fc4138;
+	--border: #3d424f;
+	--input: #4f5666;
+	--ring: #8bc4ea;
+
+	/* app surfaces */
+	--bar: #1e2128;
+	--statusbar: #0e0f13;
+	--surface: #14161b;
+	--surface-foreground: #bbc3c8;
+	--subtle-foreground: #6b7076;
+
+	/* accents */
+	--inputs: #f27835;
+	--inputs-foreground: #0e0f13;
+	--routing: #2eb398;
+	--routing-foreground: #0e0f13;
+	--info: #3498db;
+	--info-foreground: #0e0f13;
+	--mute: #fc4138;
+	--mute-foreground: #0e0f13;
+	--solo: #ffd23f;
+	--solo-foreground: #0e0f13;
+	--pressed: #bbc3c8;
+	--pressed-foreground: #0e0f13;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #0e0f13;
+	--meter-ok: #2eb398;
+	--meter-warn: #e8c13a;
+	--meter-clip: #fc4138;
+	--meter-clip-idle: #421a1b;
+	--meter-peak: #bbc3c8;
+
+	/* faders */
+	--fader-cap: #bbc3c8;
+	--fader-cap-line: #6b7076;
+	--fader-cap-border: #afb4ba;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.74;
+	--cable-c: 0.17;
+}
+
+[data-theme="matcha-pueril"] {
+	/* shadcn-svelte tokens */
+	--background: #222222;
+	--foreground: #bfbfbf;
+	--card: #262626;
+	--card-foreground: #bfbfbf;
+	--popover: #2e2e2e;
+	--popover-foreground: #bfbfbf;
+	--primary: #97bb72;
+	--primary-foreground: #131313;
+	--secondary: #2e2e2e;
+	--secondary-foreground: #bfbfbf;
+	--muted: #363636;
+	--muted-foreground: #bababa;
+	--accent: #363636;
+	--accent-foreground: #bfbfbf;
+	--destructive: #fc4138;
+	--border: #454545;
+	--input: #5a5a5a;
+	--ring: #cadcb7;
+
+	/* app surfaces */
+	--bar: #242424;
+	--statusbar: #131313;
+	--surface: #1a1a1a;
+	--surface-foreground: #bfbfbf;
+	--subtle-foreground: #707070;
+
+	/* accents */
+	--inputs: #f27835;
+	--inputs-foreground: #131313;
+	--routing: #97bb72;
+	--routing-foreground: #131313;
+	--info: #3498db;
+	--info-foreground: #131313;
+	--mute: #fc4138;
+	--mute-foreground: #131313;
+	--solo: #ffd23f;
+	--solo-foreground: #131313;
+	--pressed: #bfbfbf;
+	--pressed-foreground: #131313;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #131313;
+	--meter-ok: #97bb72;
+	--meter-warn: #e8c13a;
+	--meter-clip: #fc4138;
+	--meter-clip-idle: #461d1b;
+	--meter-peak: #bfbfbf;
+
+	/* faders */
+	--fader-cap: #bfbfbf;
+	--fader-cap-line: #707070;
+	--fader-cap-border: #bababa;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.74;
+	--cable-c: 0.17;
+}

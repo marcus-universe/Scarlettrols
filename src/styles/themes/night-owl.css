@@ -1,0 +1,130 @@
+/*
+ * Night Owl and Light Owl by Sarah Drasner
+ * Palette sources:
+ * https://raw.githubusercontent.com/sdras/night-owl-vscode-theme/main/themes/Night%20Owl-color-theme.json
+ * https://raw.githubusercontent.com/sdras/night-owl-vscode-theme/main/themes/Night%20Owl-Light-color-theme.json
+ * All values occur in the respective theme file, except Light Owl's
+ * --muted-foreground (mix of #403f53 and #5f7e97) and contrast-adjusted
+ * foregrounds. Light Owl has no orange; --inputs is its salmon (#c96765).
+ */
+[data-theme="night-owl"] {
+	/* shadcn-svelte tokens */
+	--background: #011627;
+	--foreground: #d6deeb;
+	--card: #0b2942;
+	--card-foreground: #d6deeb;
+	--popover: #122d42;
+	--popover-foreground: #d6deeb;
+	--primary: #22da6e;
+	--primary-foreground: #011627;
+	--secondary: #122d42;
+	--secondary-foreground: #d6deeb;
+	--muted: #1d3b53;
+	--muted-foreground: #89a4bb;
+	--accent: #1d3b53;
+	--accent-foreground: #d6deeb;
+	--destructive: #ef5350;
+	--border: #395a75;
+	--input: #5f7e97;
+	--ring: #82aaff;
+
+	/* app surfaces */
+	--bar: #0b253a;
+	--statusbar: #010b14;
+	--surface: #010e1a;
+	--surface-foreground: #d6deeb;
+	--subtle-foreground: #5f7e97;
+
+	/* accents */
+	--inputs: #f78c6c;
+	--inputs-foreground: #011627;
+	--routing: #22da6e;
+	--routing-foreground: #011627;
+	--info: #82aaff;
+	--info-foreground: #011627;
+	--mute: #ef5350;
+	--mute-foreground: #011627;
+	--solo: #ffeb95;
+	--solo-foreground: #011627;
+	--pressed: #d6deeb;
+	--pressed-foreground: #011627;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #010b14;
+	--meter-ok: #22da6e;
+	--meter-warn: #ffeb95;
+	--meter-clip: #ef5350;
+	--meter-clip-idle: #351b21;
+	--meter-peak: #d6deeb;
+
+	/* faders */
+	--fader-cap: #d6deeb;
+	--fader-cap-line: #5f7e97;
+	--fader-cap-border: #89a4bb;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.78;
+	--cable-c: 0.17;
+}
+
+[data-theme="light-owl"] {
+	/* shadcn-svelte tokens */
+	--background: #fbfbfb;
+	--foreground: #403f53;
+	--card: #f0f0f0;
+	--card-foreground: #403f53;
+	--popover: #fbfbfb;
+	--popover-foreground: #403f53;
+	--primary: #2aa298;
+	--primary-foreground: #111111;
+	--secondary: #fbfbfb;
+	--secondary-foreground: #403f53;
+	--muted: #d9d9d9;
+	--muted-foreground: #505e75;
+	--accent: #d9d9d9;
+	--accent-foreground: #403f53;
+	--destructive: #de3d3b;
+	--border: #cccccc;
+	--input: #93a1a1;
+	--ring: #4876d6;
+
+	/* app surfaces */
+	--bar: #f6f6f6;
+	--statusbar: #e0e0e0;
+	--surface: #e0e7ea;
+	--surface-foreground: #403f53;
+	--subtle-foreground: #697098;
+
+	/* accents */
+	--inputs: #c96765;
+	--inputs-foreground: #111111;
+	--routing: #08916a;
+	--routing-foreground: #111111;
+	--info: #288ed7;
+	--info-foreground: #111111;
+	--mute: #de3d3b;
+	--mute-foreground: #0c0c0c;
+	--solo: #e0af02;
+	--solo-foreground: #111111;
+	--pressed: #403f53;
+	--pressed-foreground: #ffffff;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #d9d9d9;
+	--meter-ok: #08916a;
+	--meter-warn: #e0af02;
+	--meter-clip: #de3d3b;
+	--meter-clip-idle: #dab7b6;
+	--meter-peak: #403f53;
+
+	/* faders */
+	--fader-cap: #ffffff;
+	--fader-cap-line: #697098;
+	--fader-cap-border: #93a1a1;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.55;
+	--cable-c: 0.17;
+}

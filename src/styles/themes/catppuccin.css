@@ -1,0 +1,252 @@
+/*
+ * Catppuccin (Latte, Frappé, Macchiato, Mocha)
+ * Palette source: https://raw.githubusercontent.com/catppuccin/palette/main/palette.json
+ * Mapping: background = base, surface = mantle, statusbar/meter-track = crust,
+ * card/popover = surface0, muted/border = surface1, input = surface2 (Latte:
+ * card = mantle, well = crust, borders = surface1/2). --bar of the dark flavours
+ * is a 50 % mix of base and surface0 (not a palette colour). Foregrounds on
+ * accents are crust (Latte: Mocha crust #11111b or base), adjusted for contrast.
+ */
+[data-theme="catppuccin-latte"] {
+	/* shadcn-svelte tokens */
+	--background: #eff1f5;
+	--foreground: #4c4f69;
+	--card: #e6e9ef;
+	--card-foreground: #4c4f69;
+	--popover: #eff1f5;
+	--popover-foreground: #4c4f69;
+	--primary: #40a02b;
+	--primary-foreground: #11111b;
+	--secondary: #eff1f5;
+	--secondary-foreground: #4c4f69;
+	--muted: #ccd0da;
+	--muted-foreground: #5c5f77;
+	--accent: #ccd0da;
+	--accent-foreground: #4c4f69;
+	--destructive: #d20f39;
+	--border: #bcc0cc;
+	--input: #acb0be;
+	--ring: #1e66f5;
+
+	/* app surfaces */
+	--bar: #e6e9ef;
+	--statusbar: #dce0e8;
+	--surface: #dce0e8;
+	--surface-foreground: #4c4f69;
+	--subtle-foreground: #7c7f93;
+
+	/* accents */
+	--inputs: #fe640b;
+	--inputs-foreground: #11111b;
+	--routing: #40a02b;
+	--routing-foreground: #11111b;
+	--info: #1e66f5;
+	--info-foreground: #f4f5f8;
+	--mute: #d20f39;
+	--mute-foreground: #eff1f5;
+	--solo: #df8e1d;
+	--solo-foreground: #11111b;
+	--pressed: #4c4f69;
+	--pressed-foreground: #ffffff;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #ccd0da;
+	--meter-ok: #40a02b;
+	--meter-warn: #df8e1d;
+	--meter-clip: #d20f39;
+	--meter-clip-idle: #cda6b7;
+	--meter-peak: #4c4f69;
+
+	/* faders */
+	--fader-cap: #ffffff;
+	--fader-cap-line: #7c7f93;
+	--fader-cap-border: #acb0be;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.55;
+	--cable-c: 0.17;
+}
+
+[data-theme="catppuccin-frappe"] {
+	/* shadcn-svelte tokens */
+	--background: #303446;
+	--foreground: #c6d0f5;
+	--card: #414559;
+	--card-foreground: #c6d0f5;
+	--popover: #414559;
+	--popover-foreground: #c6d0f5;
+	--primary: #a6d189;
+	--primary-foreground: #232634;
+	--secondary: #414559;
+	--secondary-foreground: #c6d0f5;
+	--muted: #51576d;
+	--muted-foreground: #b5bfe2;
+	--accent: #51576d;
+	--accent-foreground: #c6d0f5;
+	--destructive: #e78284;
+	--border: #51576d;
+	--input: #626880;
+	--ring: #8caaee;
+
+	/* app surfaces */
+	--bar: #383c50;
+	--statusbar: #232634;
+	--surface: #292c3c;
+	--surface-foreground: #c6d0f5;
+	--subtle-foreground: #838ba7;
+
+	/* accents */
+	--inputs: #ef9f76;
+	--inputs-foreground: #232634;
+	--routing: #a6d189;
+	--routing-foreground: #232634;
+	--info: #8caaee;
+	--info-foreground: #232634;
+	--mute: #e78284;
+	--mute-foreground: #232634;
+	--solo: #e5c890;
+	--solo-foreground: #232634;
+	--pressed: #c6d0f5;
+	--pressed-foreground: #232634;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #232634;
+	--meter-ok: #a6d189;
+	--meter-warn: #e5c890;
+	--meter-clip: #e78284;
+	--meter-clip-idle: #4e3a46;
+	--meter-peak: #c6d0f5;
+
+	/* faders */
+	--fader-cap: #c6d0f5;
+	--fader-cap-line: #737994;
+	--fader-cap-border: #949cbb;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.8;
+	--cable-c: 0.14;
+}
+
+[data-theme="catppuccin-macchiato"] {
+	/* shadcn-svelte tokens */
+	--background: #24273a;
+	--foreground: #cad3f5;
+	--card: #363a4f;
+	--card-foreground: #cad3f5;
+	--popover: #363a4f;
+	--popover-foreground: #cad3f5;
+	--primary: #a6da95;
+	--primary-foreground: #181926;
+	--secondary: #363a4f;
+	--secondary-foreground: #cad3f5;
+	--muted: #494d64;
+	--muted-foreground: #a5adcb;
+	--accent: #494d64;
+	--accent-foreground: #cad3f5;
+	--destructive: #ed8796;
+	--border: #494d64;
+	--input: #5b6078;
+	--ring: #8aadf4;
+
+	/* app surfaces */
+	--bar: #2d3044;
+	--statusbar: #181926;
+	--surface: #1e2030;
+	--surface-foreground: #cad3f5;
+	--subtle-foreground: #8087a2;
+
+	/* accents */
+	--inputs: #f5a97f;
+	--inputs-foreground: #181926;
+	--routing: #a6da95;
+	--routing-foreground: #181926;
+	--info: #8aadf4;
+	--info-foreground: #181926;
+	--mute: #ed8796;
+	--mute-foreground: #181926;
+	--solo: #eed49f;
+	--solo-foreground: #181926;
+	--pressed: #cad3f5;
+	--pressed-foreground: #181926;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #181926;
+	--meter-ok: #a6da95;
+	--meter-warn: #eed49f;
+	--meter-clip: #ed8796;
+	--meter-clip-idle: #47313f;
+	--meter-peak: #cad3f5;
+
+	/* faders */
+	--fader-cap: #cad3f5;
+	--fader-cap-line: #6e738d;
+	--fader-cap-border: #939ab7;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.8;
+	--cable-c: 0.14;
+}
+
+[data-theme="catppuccin-mocha"] {
+	/* shadcn-svelte tokens */
+	--background: #1e1e2e;
+	--foreground: #cdd6f4;
+	--card: #313244;
+	--card-foreground: #cdd6f4;
+	--popover: #313244;
+	--popover-foreground: #cdd6f4;
+	--primary: #a6e3a1;
+	--primary-foreground: #11111b;
+	--secondary: #313244;
+	--secondary-foreground: #cdd6f4;
+	--muted: #45475a;
+	--muted-foreground: #a6adc8;
+	--accent: #45475a;
+	--accent-foreground: #cdd6f4;
+	--destructive: #f38ba8;
+	--border: #45475a;
+	--input: #585b70;
+	--ring: #89b4fa;
+
+	/* app surfaces */
+	--bar: #282839;
+	--statusbar: #11111b;
+	--surface: #181825;
+	--surface-foreground: #cdd6f4;
+	--subtle-foreground: #7f849c;
+
+	/* accents */
+	--inputs: #fab387;
+	--inputs-foreground: #11111b;
+	--routing: #a6e3a1;
+	--routing-foreground: #11111b;
+	--info: #89b4fa;
+	--info-foreground: #11111b;
+	--mute: #f38ba8;
+	--mute-foreground: #11111b;
+	--solo: #f9e2af;
+	--solo-foreground: #11111b;
+	--pressed: #cdd6f4;
+	--pressed-foreground: #11111b;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #11111b;
+	--meter-ok: #a6e3a1;
+	--meter-warn: #f9e2af;
+	--meter-clip: #f38ba8;
+	--meter-clip-idle: #432c3a;
+	--meter-peak: #cdd6f4;
+
+	/* faders */
+	--fader-cap: #cdd6f4;
+	--fader-cap-line: #6c7086;
+	--fader-cap-border: #9399b2;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.8;
+	--cable-c: 0.14;
+}

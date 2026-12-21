@@ -1,0 +1,191 @@
+/*
+ * Tokyo Night (Night, Storm, Light) by enkia
+ * Palette sources (VS Code theme, "colors" and "tokenColors"):
+ * https://raw.githubusercontent.com/tokyo-night/tokyo-night-vscode-theme/master/themes/tokyo-night-color-theme.json
+ * https://raw.githubusercontent.com/tokyo-night/tokyo-night-vscode-theme/master/themes/tokyo-night-storm-color-theme.json
+ * https://raw.githubusercontent.com/tokyo-night/tokyo-night-vscode-theme/master/themes/tokyo-night-light-color-theme.json
+ * All surface levels are colours that occur in the respective theme file.
+ * Foregrounds on accents are adjusted for contrast where needed.
+ */
+[data-theme="tokyo-night"] {
+	/* shadcn-svelte tokens */
+	--background: #1a1b26;
+	--foreground: #c0caf5;
+	--card: #202330;
+	--card-foreground: #c0caf5;
+	--popover: #292e42;
+	--popover-foreground: #c0caf5;
+	--primary: #9ece6a;
+	--primary-foreground: #101014;
+	--secondary: #292e42;
+	--secondary-foreground: #c0caf5;
+	--muted: #292e42;
+	--muted-foreground: #9aa5ce;
+	--accent: #292e42;
+	--accent-foreground: #c0caf5;
+	--destructive: #f7768e;
+	--border: #363b54;
+	--input: #42465d;
+	--ring: #7aa2f7;
+
+	/* app surfaces */
+	--bar: #1e202e;
+	--statusbar: #101014;
+	--surface: #14141b;
+	--surface-foreground: #c0caf5;
+	--subtle-foreground: #787c99;
+
+	/* accents */
+	--inputs: #ff9e64;
+	--inputs-foreground: #101014;
+	--routing: #9ece6a;
+	--routing-foreground: #101014;
+	--info: #7aa2f7;
+	--info-foreground: #101014;
+	--mute: #f7768e;
+	--mute-foreground: #101014;
+	--solo: #e0af68;
+	--solo-foreground: #101014;
+	--pressed: #c0caf5;
+	--pressed-foreground: #101014;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #0f0f14;
+	--meter-ok: #9ece6a;
+	--meter-warn: #e0af68;
+	--meter-clip: #f7768e;
+	--meter-clip-idle: #42262f;
+	--meter-peak: #c0caf5;
+
+	/* faders */
+	--fader-cap: #c0caf5;
+	--fader-cap-line: #787c99;
+	--fader-cap-border: #9aa5ce;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.78;
+	--cable-c: 0.17;
+}
+
+[data-theme="tokyo-night-storm"] {
+	/* shadcn-svelte tokens */
+	--background: #24283b;
+	--foreground: #c0caf5;
+	--card: #2c324a;
+	--card-foreground: #c0caf5;
+	--popover: #2f3549;
+	--popover-foreground: #c0caf5;
+	--primary: #9ece6a;
+	--primary-foreground: #1b1e2e;
+	--secondary: #2f3549;
+	--secondary-foreground: #c0caf5;
+	--muted: #3b4261;
+	--muted-foreground: #9aa5ce;
+	--accent: #3b4261;
+	--accent-foreground: #c0caf5;
+	--destructive: #f7768e;
+	--border: #414868;
+	--input: #545c7e;
+	--ring: #7aa2f7;
+
+	/* app surfaces */
+	--bar: #292e42;
+	--statusbar: #1b1e2e;
+	--surface: #1f2335;
+	--surface-foreground: #c0caf5;
+	--subtle-foreground: #8089b3;
+
+	/* accents */
+	--inputs: #ff9e64;
+	--inputs-foreground: #1b1e2e;
+	--routing: #9ece6a;
+	--routing-foreground: #1b1e2e;
+	--info: #7aa2f7;
+	--info-foreground: #1b1e2e;
+	--mute: #f7768e;
+	--mute-foreground: #1b1e2e;
+	--solo: #e0af68;
+	--solo-foreground: #1b1e2e;
+	--pressed: #c0caf5;
+	--pressed-foreground: #1b1e2e;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #1b1e2e;
+	--meter-ok: #9ece6a;
+	--meter-warn: #e0af68;
+	--meter-clip: #f7768e;
+	--meter-clip-idle: #4b3143;
+	--meter-peak: #c0caf5;
+
+	/* faders */
+	--fader-cap: #c0caf5;
+	--fader-cap-line: #8089b3;
+	--fader-cap-border: #9aa5ce;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.78;
+	--cable-c: 0.17;
+}
+
+[data-theme="tokyo-night-light"] {
+	/* shadcn-svelte tokens */
+	--background: #e6e7ed;
+	--foreground: #343b58;
+	--card: #dcdee3;
+	--card-foreground: #343b58;
+	--popover: #e6e7ed;
+	--popover-foreground: #343b58;
+	--primary: #385f0d;
+	--primary-foreground: #ffffff;
+	--secondary: #e6e7ed;
+	--secondary-foreground: #343b58;
+	--muted: #cdced1;
+	--muted-foreground: #484c61;
+	--accent: #cdced1;
+	--accent-foreground: #343b58;
+	--destructive: #8c4351;
+	--border: #c1c2c7;
+	--input: #9da0ab;
+	--ring: #2959aa;
+
+	/* app surfaces */
+	--bar: #e1e2e8;
+	--statusbar: #c1c2c7;
+	--surface: #d6d8df;
+	--surface-foreground: #343b58;
+	--subtle-foreground: #707280;
+
+	/* accents */
+	--inputs: #965027;
+	--inputs-foreground: #ffffff;
+	--routing: #385f0d;
+	--routing-foreground: #ffffff;
+	--info: #2959aa;
+	--info-foreground: #ffffff;
+	--mute: #8c4351;
+	--mute-foreground: #ffffff;
+	--solo: #8f5e15;
+	--solo-foreground: #ffffff;
+	--pressed: #343b58;
+	--pressed-foreground: #ffffff;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #cdced1;
+	--meter-ok: #385f0d;
+	--meter-warn: #8f5e15;
+	--meter-clip: #8c4351;
+	--meter-clip-idle: #bfafb5;
+	--meter-peak: #343b58;
+
+	/* faders */
+	--fader-cap: #ffffff;
+	--fader-cap-line: #707280;
+	--fader-cap-border: #9da0ab;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.55;
+	--cable-c: 0.17;
+}

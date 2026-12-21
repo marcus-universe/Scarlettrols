@@ -1,0 +1,131 @@
+/*
+ * Dainty (Dainty Dark, Dainty Light) by Alexander Sandberg
+ * The upstream repositories (alexanderte/dainty-vscode, dainty-shared) and the
+ * npm packages no longer exist. Palette source is the published VS Code
+ * extension alexanderte.dainty-vscode 1.1.22 (dist/dainty-dark.json and
+ * dist/dainty-light.json, the two default presets):
+ * https://marketplace.visualstudio.com/_apis/public/gallery/publishers/alexanderte/vsextensions/dainty-vscode/latest/vspackage
+ * All values are colours that occur in those two files. Dainty Dark has no
+ * orange; --inputs uses its pale peach token colour (#ffe0db).
+ */
+[data-theme="dainty-dark"] {
+	/* shadcn-svelte tokens */
+	--background: #161b31;
+	--foreground: #dadbed;
+	--card: #24283f;
+	--card-foreground: #dadbed;
+	--popover: #2e3148;
+	--popover-foreground: #dadbed;
+	--primary: #61c0ae;
+	--primary-foreground: #00001d;
+	--secondary: #2e3148;
+	--secondary-foreground: #dadbed;
+	--muted: #2e3148;
+	--muted-foreground: #a3a5b8;
+	--accent: #2e3148;
+	--accent-foreground: #dadbed;
+	--destructive: #e99a9a;
+	--border: #393c52;
+	--input: #52556b;
+	--ring: #93a7f9;
+
+	/* app surfaces */
+	--bar: #1c2137;
+	--statusbar: #00001d;
+	--surface: #0c1026;
+	--surface-foreground: #dadbed;
+	--subtle-foreground: #6f7287;
+
+	/* accents */
+	--inputs: #ffe0db;
+	--inputs-foreground: #00001d;
+	--routing: #61c0ae;
+	--routing-foreground: #00001d;
+	--info: #93a7f9;
+	--info-foreground: #00001d;
+	--mute: #e99a9a;
+	--mute-foreground: #00001d;
+	--solo: #bfae73;
+	--solo-foreground: #00001d;
+	--pressed: #dadbed;
+	--pressed-foreground: #00001d;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #00001d;
+	--meter-ok: #61c0ae;
+	--meter-warn: #bfae73;
+	--meter-clip: #e99a9a;
+	--meter-clip-idle: #332238;
+	--meter-peak: #dadbed;
+
+	/* faders */
+	--fader-cap: #dadbed;
+	--fader-cap-line: #6f7287;
+	--fader-cap-border: #a3a5b8;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.78;
+	--cable-c: 0.17;
+}
+
+[data-theme="dainty-light"] {
+	/* shadcn-svelte tokens */
+	--background: #fdffff;
+	--foreground: #0f3763;
+	--card: #f4f7ff;
+	--card-foreground: #0f3763;
+	--popover: #fdffff;
+	--popover-foreground: #0f3763;
+	--primary: #008b72;
+	--primary-foreground: #000f26;
+	--secondary: #fdffff;
+	--secondary-foreground: #0f3763;
+	--muted: #dbe0ed;
+	--muted-foreground: #50658a;
+	--accent: #dbe0ed;
+	--accent-foreground: #0f3763;
+	--destructive: #d1384e;
+	--border: #cdd3e3;
+	--input: #acb6cc;
+	--ring: #5e98ed;
+
+	/* app surfaces */
+	--bar: #f4f7ff;
+	--statusbar: #e8ecf7;
+	--surface: #e8ecf7;
+	--surface-foreground: #0f3763;
+	--subtle-foreground: #647598;
+
+	/* accents */
+	--inputs: #ae5d40;
+	--inputs-foreground: #fdffff;
+	--routing: #008b72;
+	--routing-foreground: #000f26;
+	--info: #0078e5;
+	--info-foreground: #000b1d;
+	--mute: #d1384e;
+	--mute-foreground: #fdffff;
+	--solo: #867300;
+	--solo-foreground: #fdffff;
+	--pressed: #0f3763;
+	--pressed-foreground: #ffffff;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #dbe0ed;
+	--meter-ok: #008b72;
+	--meter-warn: #867300;
+	--meter-clip: #d1384e;
+	--meter-clip-idle: #d9bbca;
+	--meter-peak: #0f3763;
+
+	/* faders */
+	--fader-cap: #ffffff;
+	--fader-cap-line: #647598;
+	--fader-cap-border: #acb6cc;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.55;
+	--cable-c: 0.17;
+}

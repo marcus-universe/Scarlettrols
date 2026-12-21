@@ -1,0 +1,68 @@
+/*
+ * Houston by Astro
+ * Palette source: https://raw.githubusercontent.com/withastro/houston-vscode/main/themes/houston.json
+ * Houston's darkest colour is its editor background (#17191e), so --surface,
+ * --statusbar and --meter-track are that colour darkened (20 % / 40 % black).
+ * --bar is a mix of #17191e and #23262d, --border a mix of #343841 and #545864.
+ * Everything else occurs in houston.json.
+ */
+[data-theme="houston"] {
+	/* shadcn-svelte tokens */
+	--background: #17191e;
+	--foreground: #eef0f9;
+	--card: #23262d;
+	--card-foreground: #eef0f9;
+	--popover: #2a2d34;
+	--popover-foreground: #eef0f9;
+	--primary: #4bf3c8;
+	--primary-foreground: #17191e;
+	--secondary: #2a2d34;
+	--secondary-foreground: #eef0f9;
+	--muted: #343841;
+	--muted-foreground: #bfc1c9;
+	--accent: #343841;
+	--accent-foreground: #eef0f9;
+	--destructive: #f4587e;
+	--border: #41454f;
+	--input: #545864;
+	--ring: #00daef;
+
+	/* app surfaces */
+	--bar: #1d2026;
+	--statusbar: #0e0f12;
+	--surface: #121418;
+	--surface-foreground: #eef0f9;
+	--subtle-foreground: #858b98;
+
+	/* accents */
+	--inputs: #ff8551;
+	--inputs-foreground: #17191e;
+	--routing: #4bf3c8;
+	--routing-foreground: #17191e;
+	--info: #54b9ff;
+	--info-foreground: #17191e;
+	--mute: #f4587e;
+	--mute-foreground: #17191e;
+	--solo: #ffd493;
+	--solo-foreground: #17191e;
+	--pressed: #eef0f9;
+	--pressed-foreground: #17191e;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #0e0f12;
+	--meter-ok: #4bf3c8;
+	--meter-warn: #fbc23b;
+	--meter-clip: #f4587e;
+	--meter-clip-idle: #411f2a;
+	--meter-peak: #eef0f9;
+
+	/* faders */
+	--fader-cap: #eef0f9;
+	--fader-cap-line: #858b98;
+	--fader-cap-border: #bfc1c9;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.76;
+	--cable-c: 0.17;
+}

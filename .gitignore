@@ -1,0 +1,14 @@
+.DS_Store
+node_modules
+/dist
+.env
+.env.*
+*.timestamp-*
+
+# website
+site/node_modules
+site/build
+site/.svelte-kit
+
+# logo source image (the vector logo is in assets/)
+Gemini_Generated_Image_*.jpeg

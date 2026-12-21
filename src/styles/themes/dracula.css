@@ -1,0 +1,69 @@
+/*
+ * Dracula by Zeno Rocha
+ * Palette source: https://raw.githubusercontent.com/dracula/visual-studio-code/main/src/dracula.yml
+ * (base colours BG/FG/SELECTION/COMMENT/CYAN/GREEN/ORANGE/PINK/PURPLE/RED/YELLOW
+ * and the UI variants BGDarker/BGDark/BGLight/BGLighter)
+ * --primary is Dracula purple, --routing stays green; Dracula has no blue, so
+ * --info is cyan. Not palette colours: --bar (mix BG/BGLight), --border (mix
+ * SELECTION/COMMENT) and --muted-foreground (mix FG/COMMENT).
+ */
+[data-theme="dracula"] {
+	/* shadcn-svelte tokens */
+	--background: #282a36;
+	--foreground: #f8f8f2;
+	--card: #343746;
+	--card-foreground: #f8f8f2;
+	--popover: #424450;
+	--popover-foreground: #f8f8f2;
+	--primary: #bd93f9;
+	--primary-foreground: #191a21;
+	--secondary: #424450;
+	--secondary-foreground: #f8f8f2;
+	--muted: #44475a;
+	--muted-foreground: #adb5cb;
+	--accent: #44475a;
+	--accent-foreground: #f8f8f2;
+	--destructive: #ff5555;
+	--border: #4e5674;
+	--input: #6272a4;
+	--ring: #bd93f9;
+
+	/* app surfaces */
+	--bar: #2e303e;
+	--statusbar: #191a21;
+	--surface: #21222c;
+	--surface-foreground: #f8f8f2;
+	--subtle-foreground: #6272a4;
+
+	/* accents */
+	--inputs: #ffb86c;
+	--inputs-foreground: #191a21;
+	--routing: #50fa7b;
+	--routing-foreground: #191a21;
+	--info: #8be9fd;
+	--info-foreground: #191a21;
+	--mute: #ff5555;
+	--mute-foreground: #191a21;
+	--solo: #f1fa8c;
+	--solo-foreground: #191a21;
+	--pressed: #f8f8f2;
+	--pressed-foreground: #191a21;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #191a21;
+	--meter-ok: #50fa7b;
+	--meter-warn: #f1fa8c;
+	--meter-clip: #ff5555;
+	--meter-clip-idle: #4c272c;
+	--meter-peak: #f8f8f2;
+
+	/* faders */
+	--fader-cap: #f8f8f2;
+	--fader-cap-line: #6272a4;
+	--fader-cap-border: #adb5cb;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.8;
+	--cable-c: 0.17;
+}

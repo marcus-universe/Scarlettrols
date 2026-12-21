@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn-svelte/tailwind.css";
+
+@import "./themes/focusrite.css";
+@import "./themes/catppuccin.css";
+@import "./themes/tokyo-night.css";
+@import "./themes/dracula.css";
+@import "./themes/ayu.css";
+@import "./themes/dainty.css";
+@import "./themes/houston.css";
+@import "./themes/night-owl.css";
+@import "./themes/matcha.css";
+@import "./audio.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+	--font-sans: "Inter", "Cantarell", "Noto Sans", "Noto Sans CJK JP", system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+	--font-brand: "DejaVu Serif", Georgia, serif;
+
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+
+	--color-bar: var(--bar);
+	--color-statusbar: var(--statusbar);
+	--color-surface: var(--surface);
+	--color-surface-foreground: var(--surface-foreground);
+	--color-subtle-foreground: var(--subtle-foreground);
+	--color-inputs: var(--inputs);
+	--color-inputs-foreground: var(--inputs-foreground);
+	--color-routing: var(--routing);
+	--color-routing-foreground: var(--routing-foreground);
+	--color-info: var(--info);
+	--color-info-foreground: var(--info-foreground);
+	--color-mute: var(--mute);
+	--color-mute-foreground: var(--mute-foreground);
+	--color-solo: var(--solo);
+	--color-solo-foreground: var(--solo-foreground);
+	--color-pressed: var(--pressed);
+	--color-pressed-foreground: var(--pressed-foreground);
+	--color-brand: var(--brand);
+	--color-meter-ok: var(--meter-ok);
+	--color-meter-warn: var(--meter-warn);
+	--color-meter-clip: var(--meter-clip);
+}
+
+:root {
+	--radius: 0.5rem;
+	/* layout sizes shared by views */
+	--topbar-h: 3.25rem;
+	--statusbar-h: 1.625rem;
+	--side-w: 19rem;
+	--outputs-w: 17rem;
+	--strip-w: 6.25rem;
+	--rail-w: 5.5rem; /* Control 2: navigation rail */
+	--monitor-w: 9.5rem; /* Control 2: monitor column */
+}
+
+/* The primary colour follows the area: orange for inputs, green for routing. */
+[data-accent="inputs"] {
+	--primary: var(--inputs);
+	--primary-foreground: var(--inputs-foreground);
+}
+[data-accent="routing"] {
+	--primary: var(--routing);
+	--primary-foreground: var(--routing-foreground);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	html,
+	body,
+	#app {
+		block-size: 100%;
+	}
+	html {
+		color-scheme: dark;
+	}
+	html:not(.dark) {
+		color-scheme: light;
+	}
+	body {
+		@apply bg-background text-foreground overflow-hidden font-sans text-xs antialiased select-none;
+		font-variant-numeric: tabular-nums;
+	}
+	input,
+	textarea {
+		@apply select-text;
+	}
+	::-webkit-scrollbar {
+		inline-size: 10px;
+		block-size: 10px;
+	}
+	::-webkit-scrollbar-track {
+		background: transparent;
+	}
+	::-webkit-scrollbar-thumb {
+		border: 3px solid transparent;
+		border-radius: 10px;
+		background: var(--muted);
+		background-clip: padding-box;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background-color: var(--input);
+	}
+}

@@ -1,0 +1,66 @@
+/*
+ * Theme contract. Every theme file defines exactly this set of variables
+ * for one `[data-theme="<id>"]` selector (Focusrite is also the :root default).
+ * Components never use raw colours, only these tokens.
+ */
+:root,
+[data-theme="focusrite"] {
+	/* shadcn-svelte tokens */
+	--background: #0c0c0d;
+	--foreground: #f4f4f5;
+	--card: #2b2b2e;
+	--card-foreground: #f4f4f5;
+	--popover: #2f2f33;
+	--popover-foreground: #f4f4f5;
+	--primary: #e31b23;
+	--primary-foreground: #ffffff;
+	--secondary: #3b3b3f;
+	--secondary-foreground: #f4f4f5;
+	--muted: #333337;
+	--muted-foreground: #bcbcc2;
+	--accent: #404045;
+	--accent-foreground: #f4f4f5;
+	--destructive: #ff4d55;
+	--border: #4a4a50;
+	--input: #5e5e65;
+	--ring: #ff6168;
+
+	/* app surfaces */
+	--bar: #1d1d20; /* top bar */
+	--statusbar: #050506;
+	--surface: #222225; /* inset wells: strips, name fields, tracks */
+	--surface-foreground: #f4f4f5;
+	--subtle-foreground: #8e8e95; /* tertiary text, scale ticks */
+
+	/* accents */
+	--inputs: #ff8a1f; /* Input Settings */
+	--inputs-foreground: #1d0e00;
+	--routing: #e31b23; /* Output Routing: Focusrite red */
+	--routing-foreground: #ffffff;
+	--info: #5aa9ff; /* editing, demo badge */
+	--info-foreground: #04142a;
+	--mute: #ff4d55;
+	--mute-foreground: #1a0303;
+	--solo: #ffd23f;
+	--solo-foreground: #1c1500;
+	--pressed: #e6e6e9; /* neutral "on" state (MUTE/STEREO cells) */
+	--pressed-foreground: #111113;
+	--brand: #e31b23;
+
+	/* meters */
+	--meter-track: #050506;
+	--meter-ok: #2bd673;
+	--meter-warn: #e8c13a;
+	--meter-clip: #ff3b40;
+	--meter-clip-idle: #3a1214;
+	--meter-peak: #ffffff;
+
+	/* faders */
+	--fader-cap: #f4f5f7;
+	--fader-cap-line: #7a7f89;
+	--fader-cap-border: #c9ccd3;
+
+	/* patch cables: lightness and chroma, the hue comes from the source */
+	--cable-l: 0.74;
+	--cable-c: 0.17;
+}
