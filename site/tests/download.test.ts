@@ -48,3 +48,16 @@ test("the selected tab is marked and the others are not", () => {
   expect(tabs.map((tab) => tab.getAttribute("aria-selected"))).toEqual(["false", "false", "true", "false"])
   expect(screen.getByRole("tab", { name: "Arch / CachyOS" }).hasAttribute("aria-disabled")).toBe(false)
 })
+
+test("the Arch tab offers the native pacman package", () => {
+  render(DistroPicker, { value: "arch" })
+  const panel = screen.getByRole("tabpanel", { name: "Arch / CachyOS" })
+  expect(within(panel).getByLabelText("install command for Arch and CachyOS").textContent).toContain(
+    `sudo pacman -U ${releaseAssetUrl(ASSETS.arch)}`,
+  )
+  expect(within(panel).getByLabelText("uninstall command for Arch and CachyOS").textContent).toContain(
+    "sudo pacman -R scarlettrols",
+  )
+  expect(within(panel).getByText(ASSETS.arch)).toBeTruthy()
+  expect(panel.textContent).not.toContain("fuse2")
+})

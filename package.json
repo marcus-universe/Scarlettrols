@@ -1,6 +1,6 @@
 {
   "name": "scarlettrols",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Focusrite-Control-style control panel for the Scarlett 18i20 3rd Gen on Linux",
   "type": "module",
   "scripts": {

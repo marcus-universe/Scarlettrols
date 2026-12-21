@@ -1,11 +1,12 @@
 <script lang="ts">
   import { api } from "$lib/api";
   import ConfirmDialog from "$lib/components/app/ConfirmDialog.svelte";
-  import { DEVICE_NAME, SHORTCUTS, THEMES, VIEW_IDS, type ViewId, type ViewMode } from "$lib/config";
+  import { SHORTCUTS, THEMES, VIEW_IDS, type ViewId, type ViewMode } from "$lib/config";
   import { LOCALES, t, type Locale } from "$lib/i18n/index.svelte";
   import { settings, type Settings } from "$lib/settings.svelte";
   import { device } from "$lib/store.svelte";
   import { ui } from "$lib/ui-state.svelte";
+  import { startDemoAnimation } from "$lib/demo-animate";
   import ClassicShell from "$lib/views/classic/ClassicShell.svelte";
   import Control2Shell from "$lib/views/control2/Control2Shell.svelte";
 
@@ -23,6 +24,9 @@
     if (start?.view && VIEW_IDS.includes(start.view as ViewId)) ui.view = start.view as ViewId;
     if (start?.panel) ui.settingsOpen = true;
     if (start?.themes) ui.themePickerOpen = true;
+    if (start?.output) ui.startOutput = start.output;
+    if (start?.mix) ui.startMix = start.mix;
+    if (start?.animate) startDemoAnimation();
     booted = true;
     await device.init();
   }
@@ -42,7 +46,9 @@
     e.preventDefault();
   }
 
-  const fallback = $derived(failed ? failedView : !device.ready ? loadingView : !device.info?.connected ? missingView : null);
+  const fallback = $derived(
+    failed ? failedView : !device.ready ? loadingView : !device.info?.connected ? missingView : !device.supported ? unsupportedView : null,
+  );
 </script>
 
 <svelte:window {onkeydown} />
@@ -55,7 +61,8 @@
 {/snippet}
 {#snippet failedView()}{@render message(t("boot.failed"), failed ?? "")}{/snippet}
 {#snippet loadingView()}{@render message("", t("boot.loading"))}{/snippet}
-{#snippet missingView()}{@render message(t("boot.missing", { device: DEVICE_NAME }), t("boot.missing.text"))}{/snippet}
+{#snippet missingView()}{@render message(t("boot.missing", { device: t("device.generic") }), t("boot.missing.text"))}{/snippet}
+{#snippet unsupportedView()}{@render message(t("boot.unsupported", { device: device.model || t("device.generic") }), t("boot.unsupported.text"))}{/snippet}
 
 {#if booted}
   {#if settings.value.viewMode === "control2"}

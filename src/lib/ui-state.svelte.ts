@@ -5,6 +5,10 @@ class UiState {
   view = $state<ViewId>("routing");
   settingsOpen = $state(false);
   themePickerOpen = $state(false);
+  /** classic view: output selected at start (--output) */
+  startOutput = $state<string | null>(null);
+  /** Control 2 view: stereo mix shown at start (--mix B) */
+  startMix = $state<string | null>(null);
 }
 
 export const ui = new UiState();

@@ -1,6 +1,6 @@
 import { api, events } from "./api";
 import { meters } from "./meters";
-import { detectLoopbacks, fcMixMemory, stripsOf, type Ctls } from "./model/routing";
+import { detectLoopbacks, fcMixMemory, indexByName, stripsOf, type Ctls } from "./model/routing";
 import { mixerFromFocusriteSetup } from "./model/fcimport";
 import { emptyAppState, type AppState, type Control, type DeviceInfo, type Write } from "./types";
 
@@ -30,6 +30,19 @@ class DeviceStore {
     },
     all: () => this.controls,
   };
+
+  /** "Scarlett 18i20 (3rd Gen)", empty while not connected */
+  get model() {
+    return this.info?.connected ? (this.info.model ?? "") : "";
+  }
+
+  /**
+   * The controls belong to an interface this app can drive (Scarlett2/FCP
+   * naming). Scarlett 1st Gen uses another driver ("Matrix 01 Mix A …").
+   */
+  get supported() {
+    return this.controls.some((c) => /^(Line In \d|Mix [A-L] Input \d|Analogue( Output)? \d+ Playback Enum)/.test(c.name));
+  }
 
   get mode() {
     return this.info?.mode ?? "live";
@@ -85,7 +98,7 @@ class DeviceStore {
   }
 
   #index(list: Control[]) {
-    this.#byName = new Map(list.map((c, i) => [c.name, i]));
+    this.#byName = indexByName(list);
     this.#byNumid = new Map(list.map((c, i) => [c.numid, i]));
   }
 

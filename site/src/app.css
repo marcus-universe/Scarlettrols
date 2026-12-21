@@ -215,7 +215,7 @@ kbd {
   border-radius: var(--radius);
 }
 
-html[data-motion-paused] :is(svg *, .hero-shot) {
+html[data-motion-paused] svg * {
   animation-play-state: paused !important;
 }
 

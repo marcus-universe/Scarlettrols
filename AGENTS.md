@@ -1,6 +1,8 @@
 # Scarlettrols – Hinweise für Agenten
 
-- Zielgerät: Scarlett 18i20 3rd Gen (USB `1235:8215`). Die Karte wird über die USB-ID gesucht, nie fest über `hw:2`.
+- Zielgeräte: alle Focusrite-Interfaces mit Scarlett2- oder FCP-Treiber (Scarlett 2nd–4th Gen, Clarett, Vocaster; USB-Hersteller `1235`). Die erste gefundene Karte wird genutzt, nie fest über `hw:N`. Auf Hardware getestet ist nur das Scarlett 18i20 3rd Gen (`1235:8215`); alle anderen Modelle über die Demo-Zustände in `demo/` (aus alsa-scarlett-gui) und `tests/models.test.ts`.
+- Gerätenamen nie fest verdrahten: Zählungen und Fähigkeiten kommen aus `layout()` in `src/lib/model/routing.ts`. FCP-Namen ("Analogue 1 Playback Enum") werden über `canonicalName` auf Scarlett2-Namen abgebildet.
+- Demo eines Modells: `scarlettrols --demo-model "Scarlett Gen 4 2i2"`; Video/Screenshots: `--window-size 1265x1022 --animate --mix B --output out7` (Animation nur im Demo-Modus).
 - **Hardware-Schutz:** UI-Arbeit im Demo-Modus (`SCARLETTROLS_MODE=demo` oder `--demo-file`). Vor jedem Live-Schreibtest `alsactl --file … store USB` ausführen, danach `restore` und den Zustand vergleichen. 48V, Digital I/O Mode, Speaker Switching und Clock Source nie live testen.
 - Modelllogik gehört in `src/lib/model/` (reine Funktionen) und bekommt Tests in `tests/`. Fixture neu erzeugen: `cd src-tauri && cargo test -- --ignored export_fixture`.
 - **Browser Support:** Laufzeit ist nur WebKitGTK ≥ 2.54 (Tauri unter Linux, ≈ Safari 26). Neue Web-Features mit Fallback-Code von maximal 20 Zeilen und ohne externe Abhängigkeiten.

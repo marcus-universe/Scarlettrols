@@ -11,14 +11,14 @@
   import { cn } from "$lib/utils";
 
   const L = $derived(layout(device.ctls));
-  const lbs = $derived(loopbacks(device.app));
+  const lbs = $derived(loopbacks(device.app, device.ctls));
   const pairs = $derived(Array.from({ length: L.pcmIns / 2 }, (_, i): [number, number] => [2 * i + 1, 2 * i + 2]));
   const taken = $derived(new Set(lbs.flatMap((l) => l.pcm)));
   let newPair = $state<string | null>(null);
 
   function pairInfo(p: [number, number]) {
-    const a = pipewireChannel(device.pwProfile, p[0], t);
-    const b = pipewireChannel(device.pwProfile, p[1], t);
+    const a = pipewireChannel(device.pwProfile, p[0], t, device.model);
+    const b = pipewireChannel(device.pwProfile, p[1], t, device.model);
     return {
       pw: a.label === b.label ? a.label : `${a.label} + ${b.label}`,
       ok: a.reachable && b.reachable,

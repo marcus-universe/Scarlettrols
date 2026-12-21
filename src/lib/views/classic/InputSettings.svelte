@@ -4,17 +4,17 @@
   import LevelMeter from "$lib/components/audio/LevelMeter.svelte";
   import NameField from "$lib/components/audio/NameField.svelte";
   import * as Card from "$lib/components/ui/card";
+  import { Slider } from "$lib/components/ui/slider";
   import { Toggle } from "$lib/components/ui/toggle";
-  import { ANALOGUE_INPUTS } from "$lib/config";
   import { t } from "$lib/i18n/index.svelte";
-  import { enumSrc, layout, N, srcLabel } from "$lib/model/routing";
+  import { enumSrc, layout, N, srcLabel, valueWrite } from "$lib/model/routing";
+  import type { Control } from "$lib/types";
   import { device, help } from "$lib/store.svelte";
 
   const ctls = device.ctls;
   const L = $derived(layout(ctls));
-  const inputs = $derived(
-    Array.from({ length: ANALOGUE_INPUTS }, (_, i) => i + 1).filter((n) => ctls.byName(N.lineInAir(n)) || ctls.byName(N.lineInPad(n))),
-  );
+  const inputs = $derived(L.analogueInputs);
+  // shared phantom power switches ("Line In 1-4 Phantom Power"); per-input ones live on the cards
   const phantom = $derived(ctls.all().filter((c) => /^Line In \d+-\d+ Phantom Power Capture Switch$/.test(c.name)));
 
   // meter of a PCM capture channel (or else a mixer input) carrying analogue n
@@ -27,7 +27,22 @@
       const s = enumSrc(ctls, N.mixerIn(m));
       if (s.cat === "analogue" && s.n === n) return L.meter.mixerIn(m);
     }
+    for (let d = 1; d <= L.dspIns; d++) {
+      const s = enumSrc(ctls, N.dspIn(d));
+      if (s.cat === "analogue" && s.n === n) return L.meter.dspIn(d);
+    }
     return null;
+  }
+
+  /** preamp gain in dB (0 … 69 dB, linear steps) */
+  function gainDb(c: Control): number {
+    if (c.dbMin == null || c.dbMax == null) return c.values[0];
+    return Math.round(c.dbMin + ((c.values[0] - c.min) * (c.dbMax - c.dbMin)) / (c.max - c.min));
+  }
+
+  function setGain(n: number, v: number) {
+    const w = valueWrite(ctls, N.lineInGain(n), v);
+    if (w) device.write([w]);
   }
 
   async function setPhantom(name: string, on: boolean) {
@@ -74,13 +89,61 @@
                 />
               </div>
             {/if}
-            {#if ctls.byName(N.lineInAir(n))}
+            {#if ctls.byName(N.lineInPhantom(n))}
+              <Toggle
+                variant="mute"
+                bind:pressed={() => getBool(N.lineInPhantom(n)), (on) => setPhantom(N.lineInPhantom(n), on)}
+                {...help(t("inputs.48v.help", { range: `${n}` }))}>48V</Toggle
+              >
+            {/if}
+            {#if ctls.byName(N.lineInAirEnum(n))}
+              {const air = $derived(ctls.byName(N.lineInAirEnum(n))!)}
+              <div {...help(t("inputs.air.help"))}>
+                <Segmented
+                  variant="primary"
+                  label={t("inputs.air.mode", { name })}
+                  value={getEnum(air.name)}
+                  options={air.items.map((it) => ({ value: it, label: it === "Off" ? t("inputs.air.off") : it.replace("Presence", "AIR").replace(" + Drive", "+D") }))}
+                  onchange={(v) => setEnum(air.name, v)}
+                />
+              </div>
+            {:else if ctls.byName(N.lineInAir(n))}
               <Toggle variant="primary" bind:pressed={() => getBool(N.lineInAir(n)), (on) => setBool(N.lineInAir(n), on)} {...help(t("inputs.air.help"))}>AIR</Toggle>
             {/if}
             {#if ctls.byName(N.lineInPad(n))}
               <Toggle variant="primary" bind:pressed={() => getBool(N.lineInPad(n)), (on) => setBool(N.lineInPad(n), on)} {...help(t("inputs.pad.help"))}>PAD</Toggle>
             {/if}
+            {#if ctls.byName(N.lineInSafe(n))}
+              <Toggle variant="primary" bind:pressed={() => getBool(N.lineInSafe(n)), (on) => setBool(N.lineInSafe(n), on)} {...help(t("inputs.safe.help"))}>SAFE</Toggle>
+            {/if}
+            {#if ctls.byName(N.lineInMute(n))}
+              <Toggle variant="mute" bind:pressed={() => getBool(N.lineInMute(n)), (on) => setBool(N.lineInMute(n), on)} {...help(t("inputs.mute.help"))}>{t("inputs.mute")}</Toggle>
+            {/if}
           </div>
+          {#if ctls.byName(N.lineInGain(n))}
+            {const gain = $derived(ctls.byName(N.lineInGain(n))!)}
+            {const autogain = $derived(getBool(N.lineInAutogain(n)))}
+            <div class="flex items-center gap-2" {...help(t("inputs.gain.help"))}>
+              <Slider
+                type="single"
+                min={gain.min}
+                max={gain.max}
+                step={gain.step}
+                disabled={!gain.writable || autogain}
+                aria-label={t("inputs.gain", { name })}
+                bind:value={() => gain.values[0], (v) => setGain(n, v)}
+              />
+              <span class="text-muted-foreground w-12 flex-none text-end font-mono text-[0.6875rem]">{gainDb(gain)} dB</span>
+              {#if ctls.byName(N.lineInAutogain(n))}
+                <Toggle
+                  variant="primary"
+                  size="sm"
+                  bind:pressed={() => autogain, (on) => setBool(N.lineInAutogain(n), on)}
+                  {...help(t("inputs.autogain.help"))}>{t("inputs.autogain")}</Toggle
+                >
+              {/if}
+            </div>
+          {/if}
           {#if m !== null}<LevelMeter orientation="horizontal" index={m} />{/if}
         </Card.Content>
       </Card.Root>

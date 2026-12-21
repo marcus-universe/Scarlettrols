@@ -3,6 +3,7 @@
   import Rich from "#lib/components/Rich.svelte"
   import Screenshot from "#lib/components/Screenshot.svelte"
   import Seo from "#lib/components/Seo.svelte"
+  import SupportedInterfaces from "#lib/components/SupportedInterfaces.svelte"
   import {
     BINARY_NAME,
     BUILD_COMMAND,
@@ -12,7 +13,7 @@
     ENV_VAR,
     MODPROBE_FILE,
     MODPROBE_OPTION,
-    USB_ID,
+    USB_VENDOR_ID,
   } from "#lib/config.ts"
   import { useI18n } from "#lib/i18n/use.svelte.ts"
   import { localeHref } from "#lib/paths.ts"
@@ -23,6 +24,7 @@
   const sections = [
     { id: "installation", title: "docs.install.title" },
     { id: "requirements", title: "docs.req.title" },
+    { id: "devices", title: "docs.supported.title" },
     { id: "first-start", title: "docs.start.title" },
     { id: "views", title: "docs.views.title" },
     { id: "routing", title: "docs.routing.title" },
@@ -40,6 +42,7 @@
 
   const downloadLink = $derived({ href: localeHref(i18n.locale, "download"), label: m["docs.install.link"] })
   const code = (value: string) => ({ code: value })
+  const devicesLink = $derived({ href: "#devices", label: m["docs.supported.link"] })
 </script>
 
 <Seo title={m["docs.meta.title"]} description={m["docs.meta.description"]} locale={i18n.locale} pageId="docs" />
@@ -71,13 +74,28 @@
     <section id="requirements">
       <h2>{m["docs.req.title"]}</h2>
       <ul>
-        <li><Rich text={m["docs.req.device"]} values={{ id: code(USB_ID) }} /></li>
+        <li><Rich text={m["docs.req.device"]} values={{ id: code(USB_VENDOR_ID), link: devicesLink }} /></li>
         <li>{m["docs.req.arch"]}</li>
         <li>
-          <Rich text={m["docs.req.kernel"]} values={{ option: code(MODPROBE_OPTION), dir: code("/etc/modprobe.d/") }} />
+          <Rich
+            text={m["docs.req.kernel"]}
+            values={{ option: code(MODPROBE_OPTION), dir: code("/etc/modprobe.d/"), link: devicesLink }}
+          />
         </li>
         <li>{m["docs.req.pipewire"]}</li>
       </ul>
+    </section>
+
+    <section id="devices">
+      <h2>{m["docs.supported.title"]}</h2>
+      <p>{m["docs.supported.text"]}</p>
+      <div class="supported-wrap">
+        <SupportedInterfaces idPrefix="docs-supported" />
+      </div>
+      <h3>{m["docs.supported.selectionTitle"]}</h3>
+      <p>{m["docs.supported.selection"]}</p>
+      <h3>{m["docs.supported.differencesTitle"]}</h3>
+      <p>{m["docs.supported.differences"]}</p>
     </section>
 
     <section id="first-start">
@@ -202,7 +220,7 @@
       <p>
         <Rich
           text={m["docs.trouble.notFound.text"]}
-          values={{ cmd: code("lsusb"), id: code(USB_ID), option: code(MODPROBE_OPTION), file: code(MODPROBE_FILE) }}
+          values={{ cmd: code("lsusb"), id: code(USB_VENDOR_ID), option: code(MODPROBE_OPTION), file: code(MODPROBE_FILE) }}
         />
       </p>
       <h3>{m["docs.trouble.permission.title"]}</h3>
@@ -388,6 +406,14 @@
 
   .prose :global(.shot) {
     margin-block: 1.25rem;
+  }
+
+  .supported-wrap {
+    margin-block: 1.5rem;
+  }
+
+  .supported-wrap :global(.supported) {
+    grid-template-columns: 1fr;
   }
 
   .prose dt {

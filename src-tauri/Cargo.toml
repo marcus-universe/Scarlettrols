@@ -1,6 +1,6 @@
 [package]
 name = "scarlettrols"
-version = "0.1.0"
+version = "0.2.0"
 description = "Scarlettrols: control panel for the Focusrite Scarlett 18i20 3rd Gen on Linux"
 authors = ["Marcus Universe"]
 license = "GPL-3.0-or-later"

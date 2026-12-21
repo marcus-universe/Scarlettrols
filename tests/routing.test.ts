@@ -25,6 +25,7 @@ import {
   routeCustomMix,
   stripsOf,
   valueToDb,
+  ctlsOf,
   type Ctls,
 } from "../src/lib/model/routing";
 import { pipewireChannel } from "../src/lib/model/pipewire";
@@ -35,9 +36,8 @@ import { emptyAppState, type Control, type Write } from "../src/lib/types";
 /** Fresh, mutable copy of the saved 18i20 state (20.12.2026). */
 function makeCtls() {
   const list = structuredClone(fixture) as Control[];
-  const byName = new Map(list.map((c) => [c.name, c]));
   const byNumid = new Map(list.map((c) => [c.numid, c]));
-  const ctls: Ctls = { byName: (n) => byName.get(n), all: () => list };
+  const ctls: Ctls = ctlsOf(list);
   const apply = (ws: Write[]) => ws.forEach((w) => (byNumid.get(w.numid)!.values = [...w.values]));
   return { ctls, apply };
 }

@@ -37,7 +37,13 @@ pub struct Control {
     /// dB range in dB (not centi-dB), if the element carries a dB TLV
     pub db_min: Option<f64>,
     pub db_max: Option<f64>,
+    /// dB TLV of type DB_LINEAR: value is proportional to amplitude (max = db_max)
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub db_linear: bool,
     pub items: Vec<String>,
+    /// channel labels (FCP driver: "Sink Analogue 1", "Source Mix A" … per meter)
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub labels: Vec<String>,
     pub readable: bool,
     pub writable: bool,
     pub volatile: bool,
@@ -201,6 +207,16 @@ impl Ctl {
                         db_max = Some(hi as f64 / 100.0);
                     }
                 }
+                _ => {}
+            }
+            let tlv = if kind == Kind::Int && sys::snd_ctl_elem_info_is_tlv_readable(info.0) != 0 {
+                self.read_tlv(&id)
+            } else {
+                Vec::new()
+            };
+            let labels = channel_labels(&tlv, count as usize);
+            let db_linear = tlv.first() == Some(&TLVT_DB_LINEAR);
+            match kind {
                 Kind::Enum => {
                     let n = sys::snd_ctl_elem_info_get_items(info.0);
                     max = n as i64 - 1;
@@ -229,7 +245,9 @@ impl Ctl {
                 step,
                 db_min,
                 db_max,
+                db_linear,
                 items,
+                labels,
                 readable,
                 writable,
                 volatile,
@@ -240,6 +258,18 @@ impl Ctl {
             }
             Ok(ctl)
         }
+    }
+
+    /// Raw TLV words of an element (empty if it cannot be read).
+    fn read_tlv(&self, id: &ElemId) -> Vec<c_uint> {
+        let mut tlv = vec![0 as c_uint; 4096];
+        let size = (tlv.len() * std::mem::size_of::<c_uint>()) as c_uint;
+        if unsafe { sys::snd_ctl_elem_tlv_read(self.handle, id.0, tlv.as_mut_ptr(), size) } < 0 {
+            return Vec::new();
+        }
+        let len = (tlv[1] as usize).div_ceil(4).min(tlv.len() - 2);
+        tlv.truncate(len + 2);
+        tlv
     }
 
     pub fn read(&self, numid: u32, kind: Kind, count: u32) -> Result<Vec<i64>> {
@@ -329,11 +359,34 @@ impl Ctl {
     }
 }
 
-/// Find the ALSA card index of a USB device by vendor:product id.
-pub fn find_card_by_usb_id(usb_id: &str) -> Option<u32> {
-    (0..32).find(|i| {
-        std::fs::read_to_string(format!("/proc/asound/card{i}/usbid"))
-            .map(|s| s.trim().eq_ignore_ascii_case(usb_id))
-            .unwrap_or(false)
-    })
+const TLVT_DB_LINEAR: c_uint = 2;
+const TLVT_FCP_CHANNEL_LABELS: c_uint = 0x110;
+
+/// Channel labels from an FCP channel-label TLV (empty if absent).
+fn channel_labels(tlv: &[c_uint], count: usize) -> Vec<String> {
+    if tlv.len() < 2 || tlv[0] != TLVT_FCP_CHANNEL_LABELS {
+        return Vec::new();
+    }
+    let len = tlv[1] as usize;
+    let bytes: Vec<u8> = tlv[2..].iter().flat_map(|w| w.to_ne_bytes()).take(len).collect();
+    let labels: Vec<String> = bytes
+        .split(|b| *b == 0)
+        .take(count)
+        .map(|l| String::from_utf8_lossy(l).into_owned())
+        .collect();
+    if labels.len() == count { labels } else { Vec::new() }
+}
+
+/// Focusrite's USB vendor id.
+pub const FOCUSRITE_VENDOR: &str = "1235";
+
+/// ALSA card indices and USB ids ("1235:8215") of all Focusrite interfaces.
+pub fn find_focusrite_cards() -> Vec<(u32, String)> {
+    (0..32)
+        .filter_map(|i| {
+            let id = std::fs::read_to_string(format!("/proc/asound/card{i}/usbid")).ok()?;
+            let id = id.trim().to_ascii_lowercase();
+            id.starts_with(&format!("{FOCUSRITE_VENDOR}:")).then_some((i, id))
+        })
+        .collect()
 }

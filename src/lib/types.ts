@@ -13,7 +13,11 @@ export interface Control {
   step: number;
   dbMin: number | null;
   dbMax: number | null;
+  /** DB_LINEAR TLV: value proportional to amplitude (FCP mixer) */
+  dbLinear?: boolean;
   items: string[];
+  /** per-channel labels (FCP level meter: "Sink Analogue 1" …) */
+  labels?: string[];
   readable: boolean;
   writable: boolean;
   volatile: boolean;
@@ -29,6 +33,8 @@ export interface DeviceInfo {
   cardName: string;
   serial: string | null;
   usbId: string;
+  /** "Scarlett 18i20 (3rd Gen)" */
+  model: string;
   appVersion: string;
   sampleRate: number | null;
 }
@@ -100,4 +106,10 @@ export interface StartOptions {
   theme: string | null;
   language: string | null;
   viewMode: string | null;
+  /** demo: animate faders for screen recordings */
+  animate: boolean;
+  /** classic view: output to select ("out3") */
+  output: string | null;
+  /** Control 2 view: stereo mix to show ("B") */
+  mix: string | null;
 }

@@ -1,8 +1,9 @@
 name: Release
 
-# Push a tag like v0.1.0 (or start the workflow by hand with a tag name).
-# Builds deb, rpm and AppImage on an older Ubuntu for broad glibc
-# compatibility and attaches them to a draft release.
+# Push a tag like v0.2.0 (or start the workflow by hand with a tag name).
+# Builds deb, rpm and AppImage on an older Ubuntu (broad glibc
+# compatibility) and a native Arch package, then attaches all of them to
+# one draft release.
 
 on:
   push:
@@ -10,17 +11,19 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing tag to build, e.g. v0.1.0"
+        description: "Existing tag to build, e.g. v0.2.0"
         required: true
 
 permissions:
   contents: write
 
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
 jobs:
-  build:
+  bundles:
+    name: deb, rpm, AppImage
     runs-on: ubuntu-22.04
-    env:
-      TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:
       # actions/checkout does not support SHA-256 repositories yet,
       # so the tag is fetched with plain git.
@@ -55,16 +58,74 @@ jobs:
       - name: Build bundles
         run: bun tauri build
 
-      - name: Collect assets
+      - name: Collect
         run: |
-          mkdir -p dist-release
+          mkdir -p out
           cp src-tauri/target/release/bundle/deb/*.deb \
              src-tauri/target/release/bundle/rpm/*.rpm \
-             src-tauri/target/release/bundle/appimage/*.AppImage dist-release/
-          cd dist-release && sha256sum * > SHA256SUMS && cat SHA256SUMS
+             src-tauri/target/release/bundle/appimage/*.AppImage out/
 
-      - name: Create draft release
-        uses: softprops/action-gh-release@v2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundles
+          path: out/*
+
+  arch:
+    name: Arch Linux package
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - name: Build tools
+        run: |
+          pacman -Syu --noconfirm --needed git bun rust webkit2gtk-4.1 gtk3 alsa-lib \
+            libayatana-appindicator hicolor-icon-theme
+
+      - name: Checkout (SHA-256 repository)
+        run: |
+          git config --global --add safe.directory '*'
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "refs/tags/${TAG}:refs/tags/${TAG}"
+          git checkout -q "refs/tags/${TAG}"
+
+      - name: Build with makepkg
+        run: |
+          ver="${TAG#v}"
+          grep -q "^pkgver=${ver}$" packaging/arch/PKGBUILD || { echo "PKGBUILD pkgver != ${ver}"; exit 1; }
+          # makepkg uses an existing source file instead of downloading it
+          git archive --format=tar.gz --prefix="Scarlettrols-${ver}/" \
+            -o "packaging/arch/scarlettrols-${ver}.tar.gz" HEAD
+          useradd -m builder
+          chown -R builder packaging/arch
+          su builder -c "cd packaging/arch && makepkg -f --noconfirm"
+          mkdir -p out && cp packaging/arch/*.pkg.tar.zst out/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arch
+          path: out/*
+
+  release:
+    name: Draft release
+    needs: [bundles, arch]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Release notes (SHA-256 repository)
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "refs/tags/${TAG}:refs/tags/${TAG}"
+          git checkout -q "refs/tags/${TAG}"
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist-release
+          merge-multiple: true
+
+      - name: Checksums
+        run: cd dist-release && sha256sum * > SHA256SUMS && cat SHA256SUMS
+
+      - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.TAG }}
           name: Scarlettrols ${{ env.TAG }}

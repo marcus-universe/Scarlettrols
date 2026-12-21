@@ -3,7 +3,8 @@
 export const APP_NAME = "Scarlettrols";
 /** "Scarlett" + "Controls": the first part is set in the brand colour */
 export const APP_NAME_PARTS = ["Scarlett", "rols"] as const;
-export const DEVICE_NAME = "Scarlett 18i20 (3rd Gen)";
+/** fallback when the backend reports no model name */
+export const DEVICE_FALLBACK_NAME = "Focusrite";
 
 /** mixer strip gain range in dB (driver: 0…184 = -80…+12 dB) */
 export const MIX_GAIN = { min: -80, max: 12, marks: [6, 0, -12, -40] } as const;
@@ -17,10 +18,6 @@ export const NAME_MAX_LENGTH = 32;
 export const PRESET_NAME_MAX_LENGTH = 64;
 export const PRESET_NAME_PATTERN = "[\\p{L}\\p{N} ._\\-]+";
 
-export const ANALOGUE_INPUTS = 8;
-export const TALKBACK_ANALOGUE = 9;
-export const SPDIF_CHANNELS = 2;
-export const ADAT_CHANNELS = 8;
 
 /** patchbay: drag threshold (px), hue step between sources (°), cable slack */
 export const PATCH = { dragThreshold: 4, hueStep: 137.5, slack: 0.4, minSlack: 24, maxSlack: 140, clickGuardMs: 80 } as const;

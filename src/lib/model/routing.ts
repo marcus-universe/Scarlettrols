@@ -1,8 +1,15 @@
 /**
  * Focusrite-Control model on top of the raw ALSA controls of the
- * Scarlett Gen 3 mixer driver. Pure functions only (unit-tested).
+ * Scarlett2 mixer driver (Scarlett 2nd–4th Gen, Clarett, Vocaster) and the
+ * FCP driver (Scarlett 4th Gen 16i16/18i16/18i20). Pure functions only
+ * (unit-tested against the demo state of every model).
  *
- * Hardware facts (scarlett2 driver, 18i20 Gen 3):
+ * FCP names its controls differently ("Analogue 1 Playback Enum",
+ * "Mixer 1 Capture Enum"); `canonicalName` maps them onto the Scarlett2
+ * names used below, so the model only knows one naming scheme.
+ * Counts (outputs, buses, mixer inputs …) always come from the controls.
+ *
+ * Hardware facts (scarlett2 driver, e.g. 18i20 Gen 3):
  *  - every routing sink is an enum control whose items are the sources
  *    "Off", "Analogue 1-9", "S/PDIF 1-2", "ADAT 1-8", "Mix A-L", "PCM 1-20"
  *  - sinks: "Analogue Output NN", "S/PDIF Output N", "ADAT Output N",
@@ -25,13 +32,17 @@ export interface Ctls {
 export function valueToDb(c: Control, v: number): number {
   if (c.dbMin == null || c.dbMax == null) return v;
   if (v <= c.min) return -Infinity;
+  // DB_LINEAR (FCP mixer): value is proportional to amplitude, max = dbMax
+  if (c.dbLinear) return c.dbMax + 20 * Math.log10(v / c.max);
   return c.dbMin + ((v - c.min) * (c.dbMax - c.dbMin)) / (c.max - c.min);
 }
 
 export function dbToValue(c: Control, db: number): number {
   if (c.dbMin == null || c.dbMax == null) return Math.round(db);
   if (!Number.isFinite(db) || db <= c.dbMin) return c.min;
-  const v = c.min + ((db - c.dbMin) * (c.max - c.min)) / (c.dbMax - c.dbMin);
+  const v = c.dbLinear
+    ? c.max * 10 ** ((db - c.dbMax) / 20)
+    : c.min + ((db - c.dbMin) * (c.max - c.min)) / (c.dbMax - c.dbMin);
   return Math.max(c.min, Math.min(c.max, Math.round(v)));
 }
 
@@ -49,19 +60,20 @@ export const meterDb = (v: number) => (v > 0 ? 20 * Math.log10(v / 4095) : -Infi
 
 // ───────────────────────── sources ─────────────────────────
 
-export type SrcCat = "off" | "analogue" | "spdif" | "adat" | "mix" | "pcm";
+export type SrcCat = "off" | "analogue" | "spdif" | "adat" | "dsp" | "mix" | "pcm";
 export interface Src {
   cat: SrcCat;
   n: number; // 1-based; Mix A = 1
 }
 
 export const MIX_LETTERS = "ABCDEFGHIJKL";
-const CAT_ORDER: SrcCat[] = ["analogue", "spdif", "adat", "mix", "pcm", "off"];
+const CAT_ORDER: SrcCat[] = ["analogue", "dsp", "spdif", "adat", "mix", "pcm", "off"];
 
 export function parseSrc(item: string): Src {
   if (item.startsWith("Analogue ")) return { cat: "analogue", n: +item.slice(9) };
   if (item.startsWith("S/PDIF ")) return { cat: "spdif", n: +item.slice(7) };
   if (item.startsWith("ADAT ")) return { cat: "adat", n: +item.slice(5) };
+  if (item.startsWith("DSP ")) return { cat: "dsp", n: +item.slice(4) };
   if (item.startsWith("PCM ")) return { cat: "pcm", n: +item.slice(4) };
   if (item.startsWith("Mix ")) return { cat: "mix", n: MIX_LETTERS.indexOf(item.slice(4)) + 1 };
   return { cat: "off", n: 0 };
@@ -75,6 +87,8 @@ export function srcItem(s: Src): string {
       return `S/PDIF ${s.n}`;
     case "adat":
       return `ADAT ${s.n}`;
+    case "dsp":
+      return `DSP ${s.n}`;
     case "pcm":
       return `PCM ${s.n}`;
     case "mix":
@@ -88,6 +102,7 @@ const CAT_LABEL: Record<SrcCat, string> = {
   analogue: "Analogue",
   spdif: "S/PDIF",
   adat: "ADAT",
+  dsp: "DSP",
   mix: "Mix",
   pcm: "Playback",
   off: "Off",
@@ -127,6 +142,48 @@ const cmpSrc = (a: Src, b: Src) => CAT_ORDER.indexOf(a.cat) - CAT_ORDER.indexOf(
 // ───────────────────────── control names ─────────────────────────
 
 const p2 = (n: number) => String(n).padStart(2, "0");
+
+/**
+ * Scarlett2 name for an FCP control name, or null if the name already is one.
+ * FCP: "Analogue 1 Playback Enum", "S/PDIF 1 Playback Enum", "ADAT 1 Playback Enum",
+ * "Mixer 1 Capture Enum", "PCM 1 Capture Enum", "Analogue 1 Playback Volume".
+ */
+export function canonicalName(name: string): string | null {
+  let m: RegExpExecArray | null;
+  if ((m = /^Analogue (\d+) Playback Enum$/.exec(name))) return `Analogue Output ${p2(+m[1])} Playback Enum`;
+  if ((m = /^S\/PDIF (\d+) Playback Enum$/.exec(name))) return `S/PDIF Output ${+m[1]} Playback Enum`;
+  if ((m = /^ADAT (\d+) Playback Enum$/.exec(name))) return `ADAT Output ${+m[1]} Playback Enum`;
+  if ((m = /^Mixer (\d+) Capture Enum$/.exec(name))) return `Mixer Input ${p2(+m[1])} Capture Enum`;
+  if ((m = /^PCM (\d) Capture Enum$/.exec(name))) return `PCM ${p2(+m[1])} Capture Enum`;
+  if ((m = /^Analogue (\d+) Playback Volume$/.exec(name))) return `Line ${p2(+m[1])} Playback Volume`;
+  return null;
+}
+
+/** name → index into `list`, including the canonical aliases of FCP names */
+export function indexByName(list: readonly Control[]): Map<string, number> {
+  const map = new Map<string, number>();
+  list.forEach((c, i) => map.set(c.name, i));
+  list.forEach((c, i) => {
+    const alias = canonicalName(c.name);
+    if (alias && !map.has(alias)) map.set(alias, i);
+  });
+  return map;
+}
+
+/** Ctls over a plain list (tests, tools) */
+export function ctlsOf(list: Control[]): Ctls {
+  const idx = indexByName(list);
+  return {
+    byName: (n) => {
+      const i = idx.get(n);
+      return i === undefined ? undefined : list[i];
+    },
+    all: () => list,
+  };
+}
+
+const canon = (name: string) => canonicalName(name) ?? name;
+
 export const N = {
   analogueOut: (n: number) => `Analogue Output ${p2(n)} Playback Enum`,
   spdifOut: (n: number) => `S/PDIF Output ${n} Playback Enum`,
@@ -151,16 +208,33 @@ export const N = {
   lineInLevel: (n: number) => `Line In ${n} Level Capture Enum`,
   lineInAir: (n: number) => `Line In ${n} Air Capture Switch`,
   lineInPad: (n: number) => `Line In ${n} Pad Capture Switch`,
+  /** 4th Gen / Vocaster: "Off" | "Presence" | "Presence + Drive" */
+  lineInAirEnum: (n: number) => `Line In ${n} Air Capture Enum`,
+  lineInGain: (n: number) => `Line In ${n} Gain Capture Volume`,
+  lineInAutogain: (n: number) => `Line In ${n} Autogain Capture Switch`,
+  lineInAutogainStatus: (n: number) => `Line In ${n} Autogain Status Capture Enum`,
+  lineInSafe: (n: number) => `Line In ${n} Safe Capture Switch`,
+  lineInMute: (n: number) => `Line In ${n} Mute Capture Switch`,
+  /** per-input phantom power (4th Gen, Vocaster, Solo) */
+  lineInPhantom: (n: number) => `Line In ${n} Phantom Power Capture Switch`,
+  dspIn: (n: number) => `DSP Input ${n} Capture Enum`,
+  /** small interfaces: Switch (Solo) or Enum Off/Mono/Stereo (2i2) */
+  directMonitorSwitch: "Direct Monitor Playback Switch",
+  directMonitorEnum: "Direct Monitor Playback Enum",
 };
 
 /** "Line 01 (Monitor 1 L) Playback Volume" or "Line 05 Playback Volume" */
 export function lineVolume(ctls: Ctls, n: number): Control | undefined {
   const prefix = `Line ${p2(n)} `;
-  return ctls.all().find((c) => c.name.startsWith(prefix) && c.name.endsWith(" Playback Volume"));
+  return ctls.all().find((c) => {
+    const name = canon(c.name);
+    return name.startsWith(prefix) && name.endsWith(" Playback Volume");
+  });
 }
 
+/** number of controls whose (canonical) name matches */
 export function countMatching(ctls: Ctls, re: RegExp): number {
-  return ctls.all().filter((c) => re.test(c.name)).length;
+  return ctls.all().filter((c) => re.test(canon(c.name))).length;
 }
 
 export function enumSrc(ctls: Ctls, name: string): Src {
@@ -203,8 +277,15 @@ export interface Layout {
   adatOuts: number;
   pcmIns: number;
   mixerIns: number;
+  dspIns: number;
   buses: number;
   hasTalkback: boolean;
+  /** routable sources by category (from the routing enum items) */
+  sources: { analogue: number; spdif: number; adat: number; dsp: number; pcm: number };
+  /** analogue source that is the talkback mic (18i20), else null */
+  talkbackInput: number | null;
+  /** analogue inputs with preamp/level controls */
+  analogueInputs: number[];
   /** mixer inputs usable for strips (talkback reserves the last one) */
   stripSlots: number;
   meter: {
@@ -212,7 +293,50 @@ export interface Layout {
     spdifOut: (n: number) => number;
     adatOut: (n: number) => number;
     mixerIn: (n: number) => number;
+    dspIn: (n: number) => number;
     pcmIn: (n: number) => number;
+  };
+}
+
+/** highest channel number per category among the items of a routing enum */
+function sourceCounts(items: readonly string[]): Layout["sources"] {
+  const out = { analogue: 0, spdif: 0, adat: 0, dsp: 0, pcm: 0 };
+  for (const it of items) {
+    const s = parseSrc(it);
+    if (s.cat in out) out[s.cat as keyof typeof out] = Math.max(out[s.cat as keyof typeof out], s.n);
+  }
+  return out;
+}
+
+/**
+ * Meter index lookup. FCP labels every meter ("Sink Analogue 1",
+ * "Sink Mixer 1" …); without labels the driver orders meters like the
+ * routing sinks: HW outputs (analogue, S/PDIF, ADAT), mixer inputs, DSP
+ * inputs, PCM inputs (as alsa-scarlett-gui does).
+ */
+function meterMap(ctls: Ctls, counts: { analogueOuts: number; spdifOuts: number; adatOuts: number; mixerIns: number; dspIns: number }): Layout["meter"] {
+  const labels = ctls.byName(N.meter)?.labels;
+  if (labels?.length) {
+    const idx = new Map(labels.map((l, i) => [l.toLowerCase(), i]));
+    const find = (...names: string[]) => names.map((n) => idx.get(n.toLowerCase())).find((i) => i !== undefined) ?? -1;
+    return {
+      analogueOut: (n) => find(`Sink Analogue ${n}`, `Analogue Output ${n}`),
+      spdifOut: (n) => find(`Sink S/PDIF ${n}`, `S/PDIF Output ${n}`),
+      adatOut: (n) => find(`Sink ADAT ${n}`, `ADAT Output ${n}`),
+      mixerIn: (n) => find(`Sink Mixer ${n}`, `Sink Mix ${n}`, `Mixer Input ${n}`),
+      dspIn: (n) => find(`Sink DSP ${n}`, `DSP Input ${n}`),
+      pcmIn: (n) => find(`Sink PCM ${n}`, `PCM Input ${n}`),
+    };
+  }
+  const { analogueOuts, spdifOuts, adatOuts, mixerIns, dspIns } = counts;
+  const hw = analogueOuts + spdifOuts + adatOuts;
+  return {
+    analogueOut: (n) => n - 1,
+    spdifOut: (n) => analogueOuts + n - 1,
+    adatOut: (n) => analogueOuts + spdifOuts + n - 1,
+    mixerIn: (n) => hw + n - 1,
+    dspIn: (n) => hw + mixerIns + n - 1,
+    pcmIn: (n) => hw + mixerIns + dspIns + n - 1,
   };
 }
 
@@ -222,27 +346,38 @@ export function layout(ctls: Ctls): Layout {
   const adatOuts = countMatching(ctls, /^ADAT Output \d+ Playback Enum$/);
   const pcmIns = countMatching(ctls, /^PCM \d+ Capture Enum$/);
   const mixerIns = countMatching(ctls, /^Mixer Input \d+ Capture Enum$/);
+  const dspIns = countMatching(ctls, /^DSP Input \d+ Capture Enum$/);
   const buses = countMatching(ctls, /^Mix [A-L] Input 01 Playback Volume$/);
-  const hasTalkback = !!ctls.byName(N.talkback);
-  // Without meter labels the driver orders meters as:
-  // HW outputs (analogue, S/PDIF, ADAT), mixer inputs, PCM inputs.
-  const hw = analogueOuts + spdifOuts + adatOuts;
+  // Gen 3 18i20: "Talkback Playback Enum"; Gen 4 18i20: "Talkback Enable Playback Switch"
+  const hasTalkback = !!(ctls.byName(N.talkback) ?? ctls.byName("Talkback Enable Playback Switch"));
+  const firstSink = ctls.byName(N.analogueOut(1)) ?? ctls.byName(N.mixerIn(1)) ?? ctls.byName(N.pcmIn(1));
+  const sources = sourceCounts(firstSink?.items ?? []);
+  const talkbackInput = hasTalkback && sources.analogue > 1 ? sources.analogue : null;
+  const analogueInputs: number[] = [];
+  for (let n = 1; n <= 32; n++) {
+    if (
+      ctls.byName(N.lineInLevel(n)) ||
+      ctls.byName(N.lineInAir(n)) ||
+      ctls.byName(N.lineInAirEnum(n)) ||
+      ctls.byName(N.lineInPad(n)) ||
+      ctls.byName(N.lineInGain(n))
+    )
+      analogueInputs.push(n);
+  }
   return {
     analogueOuts,
     spdifOuts,
     adatOuts,
     pcmIns,
     mixerIns,
+    dspIns,
     buses,
     hasTalkback,
+    sources,
+    talkbackInput,
+    analogueInputs,
     stripSlots: hasTalkback ? mixerIns - 1 : mixerIns,
-    meter: {
-      analogueOut: (n) => n - 1,
-      spdifOut: (n) => analogueOuts + n - 1,
-      adatOut: (n) => analogueOuts + spdifOuts + n - 1,
-      mixerIn: (n) => hw + n - 1,
-      pcmIn: (n) => hw + mixerIns + n - 1,
-    },
+    meter: meterMap(ctls, { analogueOuts, spdifOuts, adatOuts, mixerIns, dspIns }),
   };
 }
 
@@ -266,11 +401,42 @@ export interface OutputDef {
   nameKeys: string[];
 }
 
-export const DEFAULT_LOOPBACK: [number, number] = [9, 10];
-
-export function loopbacks(app: AppState): { id: string; pcm: [number, number] }[] {
-  return app.loopbacks.length ? app.loopbacks : [{ id: "loopback1", pcm: DEFAULT_LOOPBACK }];
+/**
+ * Capture pair used for the first loopback when none is set up: PCM 9-10 on
+ * the 18i20 Gen 3 (as Focusrite Control does), else the last pair. Null if
+ * the interface has no mixer or too few capture channels.
+ */
+export function defaultLoopback(ctls: Ctls): [number, number] | null {
+  const L = layout(ctls);
+  if (!L.buses || L.pcmIns < 4) return null;
+  if (L.pcmIns === 20 && L.mixerIns === 25) return [9, 10];
+  const last = L.pcmIns % 2 ? L.pcmIns - 1 : L.pcmIns;
+  return [last - 1, last];
 }
+
+/** configured loopbacks (only those whose capture channels exist) */
+export function loopbacks(app: AppState, ctls: Ctls): { id: string; pcm: [number, number] }[] {
+  const exists = (lb: { pcm: [number, number] }) => lb.pcm.every((p) => ctls.byName(N.pcmIn(p)));
+  if (app.loopbacks.length) return app.loopbacks.filter(exists);
+  const def = defaultLoopback(ctls);
+  return def ? [{ id: "loopback1", pcm: def }] : [];
+}
+
+/**
+ * Scarlett 4th Gen 16i16/18i16/18i20 (FCP): an analogue output that belongs
+ * to the active monitor group (Main, or Alt while switched to Alt) takes its
+ * source from the group's source control instead of its own routing enum.
+ */
+export function monitorGroupSink(ctls: Ctls, n: number): string | null {
+  const alt = !!ctls.byName("Speaker Switching Alt Playback Switch")?.values[0];
+  const group = alt ? "Alt" : "Main";
+  const member = ctls.byName(`${group} Group Output ${n} Playback Switch`);
+  const source = `${group} Group Output ${n} Source Playback Enum`;
+  return member?.values[0] && ctls.byName(source) ? source : null;
+}
+
+/** routing control that feeds analogue output n */
+export const analogueSink = (ctls: Ctls, n: number) => monitorGroupSink(ctls, n) ?? N.analogueOut(n);
 
 export function outputDefs(ctls: Ctls, app: AppState): OutputDef[] {
   const L = layout(ctls);
@@ -284,7 +450,7 @@ export function outputDefs(ctls: Ctls, app: AppState): OutputDef[] {
       channelLabels: n === 1 ? ["Monitor Output 1", "Monitor Output 2"] : [`Line Output ${n}`, `Line Output ${n + 1}`],
       icon,
       kind: n === 1 ? "monitor" : "analogue",
-      sinks: [N.analogueOut(n), N.analogueOut(n + 1)],
+      sinks: [analogueSink(ctls, n), analogueSink(ctls, n + 1)],
       lines: [n, n + 1],
       meters: [L.meter.analogueOut(n), L.meter.analogueOut(n + 1)],
       nameKeys: [`out:analogue:${n}`, `out:analogue:${n + 1}`],
@@ -316,7 +482,7 @@ export function outputDefs(ctls: Ctls, app: AppState): OutputDef[] {
       nameKeys: [`out:adat:${n}`, `out:adat:${n + 1}`],
     });
   }
-  loopbacks(app).forEach((lb, i) => {
+  loopbacks(app, ctls).forEach((lb, i) => {
     const a = 2 * i + 1;
     defs.push({
       id: lb.id,
@@ -388,6 +554,11 @@ export function busSinks(ctls: Ctls): string[] {
   for (let n = 1; n <= L.analogueOuts; n++) out.push(N.analogueOut(n));
   for (let n = 1; n <= L.spdifOuts; n++) out.push(N.spdifOut(n));
   for (let n = 1; n <= L.adatOuts; n++) out.push(N.adatOut(n));
+  for (let n = 1; n <= L.analogueOuts; n++) {
+    const g = monitorGroupSink(ctls, n);
+    if (g) out.push(g);
+  }
+  for (let n = 1; n <= L.dspIns; n++) out.push(N.dspIn(n));
   for (let n = 1; n <= L.pcmIns; n++) out.push(N.pcmIn(n));
   return out;
 }
@@ -761,7 +932,7 @@ export function moveLoopback(
   pcm: [number, number],
 ): { writes: Write[]; app: AppState } | { error: string } {
   const L = layout(ctls);
-  const lbs = loopbacks(app);
+  const lbs = loopbacks(app, ctls);
   const lb = lbs.find((l) => l.id === id);
   if (!lb) return { error: "error.unknownLoopback" };
   if (pcm[0] < 1 || pcm[1] > L.pcmIns || pcm[1] !== pcm[0] + 1) return { error: "error.invalidChannels" };
@@ -793,7 +964,7 @@ export function moveLoopback(
 
 export function addLoopback(ctls: Ctls, app: AppState, pcm: [number, number]): { writes: Write[]; app: AppState } | { error: string } {
   const L = layout(ctls);
-  const lbs = loopbacks(app);
+  const lbs = loopbacks(app, ctls);
   if (pcm[0] < 1 || pcm[1] > L.pcmIns || pcm[1] !== pcm[0] + 1) return { error: "error.invalidChannels" };
   if (lbs.some((l) => l.pcm.some((p) => pcm.includes(p)))) return { error: "error.loopbackTaken" };
   const displaced = { ...app.displaced };
@@ -813,7 +984,7 @@ export function addLoopback(ctls: Ctls, app: AppState, pcm: [number, number]): {
 }
 
 export function removeLoopback(ctls: Ctls, app: AppState, id: string): { writes: Write[]; app: AppState } {
-  const lbs = loopbacks(app);
+  const lbs = loopbacks(app, ctls);
   const lb = lbs.find((l) => l.id === id);
   if (!lb) return { writes: [], app };
   const displaced = { ...app.displaced };
@@ -896,6 +1067,7 @@ export interface PatchGraph {
 
 const PATCH_SRC_GROUP: Partial<Record<SrcCat, PatchGroupId>> = {
   analogue: "hwIn",
+  dsp: "hwIn",
   spdif: "hwIn",
   adat: "hwIn",
   pcm: "pcmOut",
@@ -916,6 +1088,7 @@ export function patchGraph(ctls: Ctls): PatchGraph {
   for (let n = 1; n <= L.spdifOuts; n++) sink(N.spdifOut(n), "hwOut", `S/PDIF ${n}`, `${n}`, [`out:spdif:${n}`]);
   for (let n = 1; n <= L.adatOuts; n++) sink(N.adatOut(n), "hwOut", `ADAT ${n}`, `${n}`, [`out:adat:${n}`]);
   for (let n = 1; n <= L.pcmIns; n++) sink(N.pcmIn(n), "pcmIn", `PCM ${n}`, `${n}`, []);
+  for (let n = 1; n <= L.dspIns; n++) sink(N.dspIn(n), "pcmIn", `DSP ${n}`, `D${n}`, []);
   for (let n = 1; n <= L.mixerIns; n++) sink(N.mixerIn(n), "mixIn", `Mixer ${n}`, `${n}`, []);
 
   // all sinks offer the same sources; take the item list of the first one
@@ -929,8 +1102,8 @@ export function patchGraph(ctls: Ctls): PatchGraph {
       id: item,
       group,
       label: s.cat === "pcm" ? `PCM ${s.n}` : srcLabel(s),
-      short: s.cat === "mix" ? MIX_LETTERS[s.n - 1] : `${s.n}`,
-      nameKeys: s.cat === "mix" ? [] : [inKey(s)],
+      short: s.cat === "mix" ? MIX_LETTERS[s.n - 1] : s.cat === "dsp" ? `D${s.n}` : `${s.n}`,
+      nameKeys: s.cat === "mix" || s.cat === "dsp" ? [] : [inKey(s)],
       hue: sources.length,
     });
   }

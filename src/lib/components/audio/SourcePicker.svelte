@@ -3,7 +3,6 @@
   import { addStrip, removeStrip } from "$lib/actions.svelte";
   import { Button } from "$lib/components/ui/button";
   import { Toggle } from "$lib/components/ui/toggle";
-  import { ADAT_CHANNELS, ANALOGUE_INPUTS, SPDIF_CHANNELS } from "$lib/config";
   import { t } from "$lib/i18n/index.svelte";
   import { freeSlots, sameSrc, srcLabel, type Layout, type Src, type SrcCat, type Strip } from "$lib/model/routing";
   import { device, help } from "$lib/store.svelte";
@@ -21,12 +20,15 @@
   const free = $derived(freeSlots(device.ctls).length);
   const sections = $derived<{ title: string; cat: SrcCat; count: number }[]>(
     kind === "hw"
-      ? [
-          { title: "Analogue", cat: "analogue", count: ANALOGUE_INPUTS },
-          { title: "S/PDIF", cat: "spdif", count: SPDIF_CHANNELS },
-          { title: "ADAT", cat: "adat", count: ADAT_CHANNELS },
-        ]
-      : [{ title: "Playback", cat: "pcm", count: layout.pcmIns }],
+      ? (
+          [
+            { title: "Analogue", cat: "analogue", count: layout.talkbackInput === null ? layout.sources.analogue : layout.talkbackInput - 1 },
+            { title: "DSP", cat: "dsp", count: layout.sources.dsp },
+            { title: "S/PDIF", cat: "spdif", count: layout.sources.spdif },
+            { title: "ADAT", cat: "adat", count: layout.sources.adat },
+          ] as const
+        ).filter((x) => x.count > 0)
+      : [{ title: "Playback", cat: "pcm", count: layout.sources.pcm }],
   );
   const title = $derived(kind === "hw" ? t("mixer.hardwareInputs") : t("mixer.softwarePlayback"));
 

@@ -5,7 +5,7 @@
 <h1 align="center">Scarlettrols</h1>
 
 <p align="center">
-  <b>Mikser, routing, loopback i patchbay dla Focusrite Scarlett 18i20 (3rd Gen) w systemie Linux.</b><br>
+  <b>Mikser, routing, loopback i patchbay dla interfejsów Focusrite Scarlett, Clarett i Vocaster w systemie Linux.</b><br>
   Aplikacja w stylu Focusrite Control, która komunikuje się bezpośrednio ze sterownikiem ALSA w jądrze – bez roota i bez usługi w tle.
 </p>
 
@@ -36,10 +36,10 @@
 
 | Obszar | Zawartość |
 |---|---|
-| **Output Routing** | Każde wyjście (Monitor 1-2, Line 3-4 … 9-10, S/PDIF, ADAT, Loopback) z poziomem, wskaźnikiem, MUTE, DIM, STEREO i menu źródła: *Playback (DAW) · Wejście sprzętowe · Custom Mix · Wył.* |
-| **Mixer** | Własne miksy do 25 kanałów: panorama, suwak, wpisywanie w dB, mute/solo, wskaźnik poziomu; dwukrotne kliknięcie ustawia 0 dB |
-| **Input Settings** | LINE/INST, AIR, PAD, 48V dla każdej grupy, Clock Source, stan synchronizacji, Digital I/O Mode, Speaker Switching, Monitor Controls, Talkback |
-| **Loopback** | Ponowne nagrywanie dowolnego miksu na wolnych kanałach przechwytywania (domyślnie PCM 9/10, możliwe inne pary); pokazuje, gdzie kanały pojawiają się w PipeWire |
+| **Output Routing** | Każde wyjście Twojego interfejsu (monitor, line, słuchawki, S/PDIF, ADAT, loopback) z poziomem, wskaźnikiem, MUTE, DIM, STEREO i menu źródła: *Playback (DAW) · Wejście sprzętowe · Custom Mix · Wył.* |
+| **Mixer** | Własne miksy z taką liczbą kanałów, jaką ma sprzętowy mikser (do 25 w 18i20 3rd Gen): panorama, suwak, wpisywanie w dB, mute/solo, wskaźnik poziomu; dwukrotne kliknięcie ustawia 0 dB |
+| **Input Settings** | LINE/INST, AIR (w tym Presence + Drive), PAD, wzmocnienie, Autogain, SAFE, mute wejścia, 48V, Clock Source, stan synchronizacji, Digital I/O Mode, Speaker Switching, Monitor Controls, Talkback |
+| **Loopback** | Ponowne nagrywanie dowolnego miksu na wolnych kanałach przechwytywania (18i20 3rd Gen: PCM 9/10, pozostałe modele: ostatnia para; możliwe inne pary); pokazuje, gdzie kanały pojawiają się w PipeWire |
 | **Patchbay** | Każde źródło i każdy cel jako gniazdo, każde połączenie jako kabel – przeciągnij, aby połączyć, kliknij dwukrotnie, aby rozłączyć; opcjonalnie z własnymi nazwami kanałów |
 | **Dwa widoki** | *Classic* (jak Focusrite Control) i *Control 2* (nawigacja po lewej, kolumna Monitor po prawej) |
 | **Presety i nazwy** | Zapisywanie/wczytywanie presetów; import nazw kanałów i stanów mute z pliku ustawień Focusrite Control (`.ff`) |
@@ -56,11 +56,31 @@
   <img src="../screenshots/themes-grid.webp" width="820" alt="Sześć z dołączonych motywów">
 </p>
 
+## Obsługiwane interfejsy
+
+| Wsparcie | Modele | Jądro |
+|---|---|---|
+| **Pełne** – routing, mikser, loopback, patchbay, wejścia | Scarlett 2nd Gen 6i6, 18i8, 18i20 · Scarlett 3rd Gen 4i4, 8i6, 18i8, 18i20 · Clarett USB i Clarett+ 2Pre, 4Pre, 8Pre | 6.7+ |
+| | Scarlett 4th Gen 4i4 | 6.8+ |
+| | Scarlett 4th Gen 16i16, 18i16, 18i20 | 6.14+ i [fcp-support](https://github.com/geoffreybennett/fcp-support) |
+| **Podstawowe** – wejścia, direct monitor, mały mikser | Scarlett 3rd Gen Solo, 2i2 · Scarlett 4th Gen Solo, 2i2 (6.8+) · Vocaster One, Two (6.10+, bez edytora DSP) | patrz po lewej |
+| **Nieobsługiwane** | Scarlett 1st Gen (inny sterownik – użyj [alsa-scarlett-gui](https://github.com/geoffreybennett/alsa-scarlett-gui)); modele bez programowego miksera działają bez żadnej aplikacji | – |
+
+Przetestowano na sprzęcie: **Scarlett 18i20 3rd Gen**. Wszystkie pozostałe modele są zaimplementowane na podstawie kontrolek sterownika i przetestowane na stanach demo każdego modelu – [zgłoszenia](https://github.com/marcus-universe/Scarlettrols/issues) są mile widziane. Jeśli podłączonych jest kilka interfejsów Focusrite, używany jest pierwszy.
+
 ## Instalacja
 
-Pakiety dla Debiana/Ubuntu (`.deb`), Fedory/openSUSE (`.rpm`) oraz AppImage są dołączone do każdego [wydania](https://github.com/marcus-universe/Scarlettrols/releases). [Strona pobierania](https://marcus-universe.github.io/Scarlettrols/pl/download) pokazuje polecenie dla Twojej dystrybucji.
+Każde [wydanie](https://github.com/marcus-universe/Scarlettrols/releases) zawiera pakiety dla Debiana/Ubuntu (`.deb`), Fedory/openSUSE (`.rpm`), **Arch Linuksa** (`.pkg.tar.zst`, natywny – FUSE nie jest potrzebny) oraz AppImage. [Strona pobierania](https://marcus-universe.github.io/Scarlettrols/pl/download) pokazuje polecenie dla Twojej dystrybucji.
 
-**Wymagania:** Linux x86_64, WebKitGTK 4.1, Linux 6.7 lub nowszy (sterownik miksera Scarlett2 jest domyślnie włączony; starsze jądra wymagają `options snd_usb_audio device_setup=1` w `/etc/modprobe.d/`). Zalecany jest PipeWire; dla Loopback użyj profilu **Pro Audio**.
+**Arch Linux / CachyOS / EndeavourOS / Manjaro** (nie ma w AUR):
+
+```sh
+sudo pacman -U https://github.com/marcus-universe/Scarlettrols/releases/download/v0.2.0/scarlettrols-0.2.0-1-x86_64.pkg.tar.zst
+# albo zbuduj go samodzielnie
+git clone https://github.com/marcus-universe/Scarlettrols.git && cd Scarlettrols/packaging/arch && makepkg -si
+```
+
+**Wymagania:** Linux x86_64, WebKitGTK 4.1 oraz wersja jądra z powyższej tabeli (jądra starsze niż 6.7 wymagają `options snd_usb_audio device_setup=1` w `/etc/modprobe.d/`). Zalecany jest PipeWire; dla Loopback użyj profilu **Pro Audio**.
 
 ### Budowanie ze źródeł
 
@@ -79,6 +99,7 @@ Zależności budowania Tauri 2 (WebKitGTK 4.1, libayatana-appindicator, librsvg,
 |---|---|
 | `scarlettrols` | na żywo: odczytuje i zapisuje ustawienia interfejsu |
 | `scarlettrols --read-only` | odczytuje na żywo, odmawia każdego zapisu |
+| `scarlettrols --demo` · `--demo-model "Scarlett Gen 4 2i2"` | demo bez sprzętu (dowolny dołączony model, zob. `demo/`) |
 | `scarlettrols --demo-file <alsactl.state>` | pracuje tylko na zapisanym pliku stanu, bez sprzętu |
 | `--view inputs\|mixer\|routing\|patchbay` · `--view-mode classic\|control2` · `--theme <id>` · `--lang <code>` · `--settings` | opcje uruchamiania |
 
@@ -90,8 +111,8 @@ Sprzęt nie potrafi zapamiętać mute/solo, widoku stereo/mono, kanałów Loopba
 
 Loopback to para kanałów przechwytywania PCM, która zamiast wejścia otrzymuje miks. To, co PipeWire z tego pokaże, zależy od profilu karty:
 
-- **Pro Audio** (zalecany): wszystkie 20 kanałów jako `AUX0…AUX19` (PCM n = `AUX(n-1)`, Loopback na PCM 9/10 = `AUX8/AUX9`).
-- **HiFi** (UCM): urządzenia z nazwami, ale brakuje kanałów 9/10 – wtedy ustaw Loopback na 13/14 (ADAT), 11/12 (S/PDIF) lub 19/20.
+- **Pro Audio** (zalecany): każdy kanał przechwytywania jako `AUX0…` (PCM n = `AUX(n-1)`; w 18i20 3rd Gen Loopback na PCM 9/10 = `AUX8/AUX9`).
+- **HiFi** (UCM): urządzenia z nazwami; w 18i20 3rd Gen brakuje kanałów 9/10 – wtedy ustaw Loopback na 13/14 (ADAT), 11/12 (S/PDIF) lub 19/20.
 
 ## Rozwój
 
@@ -99,10 +120,12 @@ Loopback to para kanałów przechwytywania PCM, która zamiast wejścia otrzymuj
 bun install
 SCARLETTROLS_MODE=demo bun run tauri dev   # interfejs bez sprzętu
 bun run check                              # svelte-check + TypeScript
-bun test ./tests                           # testy modelu (pan law, miksy, loopback, patchbay, i18n)
+bun test ./tests                           # testy modelu dla każdego modelu (pan law, miksy, loopback, patchbay, i18n)
 cd src-tauri && cargo test                 # testy parsera
 bun tauri build --no-bundle                # binarka release
 ```
+
+Po dodaniu stanu demo uruchom `cargo test -- --ignored export_fixture` w `src-tauri`; zapisuje ono fixtures testowe.
 
 Przed testami na prawdziwym sprzęcie zapisz stan urządzenia, a potem go przywróć:
 
@@ -115,7 +138,7 @@ Zasady dla współtwórców i agentów programistycznych znajdują się w [AGENT
 
 ## Podziękowania i licencja
 
-Wiedza o kontrolkach sterownika pochodzi z [alsa-scarlett-gui](https://github.com/geoffreybennett/alsa-scarlett-gui) autorstwa Geoffreya D. Bennetta. Licencja: **GPL-3.0-or-later**.
+Wiedza o kontrolkach sterownika oraz stany demo w `demo/` pochodzą z [alsa-scarlett-gui](https://github.com/geoffreybennett/alsa-scarlett-gui) autorstwa Geoffreya D. Bennetta (GPL-3.0-or-later), który napisał także sterowniki jądra Scarlett2 i FCP. Scarlettrols jest udostępniany na licencji **GPL-3.0-or-later**.
 
 ---
 

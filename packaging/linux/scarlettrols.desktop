@@ -1,0 +1,23 @@
+[Desktop Entry]
+Type=Application
+Name=Scarlettrols
+GenericName=Audio Interface Mixer
+Comment=Mixer, routing, loopback and patchbay for Focusrite Scarlett, Clarett and Vocaster interfaces
+Comment[de]=Mixer, Routing, Loopback und Patchbay für Focusrite Scarlett, Clarett und Vocaster
+Exec=scarlettrols
+Icon=scarlettrols
+Categories=AudioVideo;Audio;Mixer;
+Keywords=Focusrite;Scarlett;Clarett;Vocaster;Mixer;Loopback;Routing;Patchbay;
+Terminal=false
+StartupWMClass=scarlettrols
+Actions=readonly;demo;
+
+[Desktop Action readonly]
+Name=Read-only
+Name[de]=Nur lesen
+Exec=scarlettrols --read-only
+
+[Desktop Action demo]
+Name=Demo (no hardware)
+Name[de]=Demo (ohne Hardware)
+Exec=scarlettrols --demo

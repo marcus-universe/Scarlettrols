@@ -62,10 +62,16 @@
     opacity: 0;
   }
 
+  /* ui-sdk resets popover content to inset: auto and margin: 0, which leaves the top-layer
+     content at its static position far below the viewport. Center it explicitly. */
   :global(.lightbox) {
-    inline-size: min(100dvw - 2rem, 80rem);
-    max-block-size: calc(100dvh - 2rem);
+    position: fixed;
+    inset: 0;
     margin: auto;
+    inline-size: fit-content;
+    block-size: fit-content;
+    max-inline-size: calc(100dvw - 2rem);
+    max-block-size: calc(100dvh - 2rem);
     padding: 0.75rem;
     border-radius: 1rem;
     border: 1px solid var(--color-ink-600);
@@ -134,11 +140,10 @@
 
   img {
     display: block;
-    inline-size: 100%;
+    inline-size: auto;
     block-size: auto;
+    max-inline-size: min(100dvw - 3.6rem, 110rem);
     max-block-size: calc(100dvh - 7rem);
-    object-fit: contain;
     border-radius: 0.6rem;
-    min-block-size: 0;
   }
 </style>

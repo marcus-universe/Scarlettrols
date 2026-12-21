@@ -1,7 +1,6 @@
 <script lang="ts">
   import { Button } from "$lib/components/ui/button";
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu";
-  import { ADAT_CHANNELS, ANALOGUE_INPUTS, SPDIF_CHANNELS, TALKBACK_ANALOGUE } from "$lib/config";
   import { t } from "$lib/i18n/index.svelte";
   import {
     groupSourceLabel,
@@ -50,13 +49,28 @@
     return out;
   }
 
-  const daw = $derived(options("pcm", layout.pcmIns));
-  const talkback = $derived<Option>({
-    id: "talkback",
-    label: srcLabel({ cat: "analogue", n: TALKBACK_ANALOGUE }),
-    srcs: Array.from({ length: channels }, (): Src => ({ cat: "analogue", n: TALKBACK_ANALOGUE })),
-  });
-  const hwGroups = $derived([options("analogue", ANALOGUE_INPUTS), [talkback], options("spdif", SPDIF_CHANNELS), options("adat", ADAT_CHANNELS)]);
+  const daw = $derived(options("pcm", layout.sources.pcm));
+  const tb = $derived(layout.talkbackInput);
+  const talkback = $derived<Option[]>(
+    tb === null
+      ? []
+      : [
+          {
+            id: "talkback",
+            label: srcLabel({ cat: "analogue", n: tb }),
+            srcs: Array.from({ length: channels }, (): Src => ({ cat: "analogue", n: tb })),
+          },
+        ],
+  );
+  const hwGroups = $derived(
+    [
+      options("analogue", tb === null ? layout.sources.analogue : tb - 1),
+      talkback,
+      options("dsp", layout.sources.dsp),
+      options("spdif", layout.sources.spdif),
+      options("adat", layout.sources.adat),
+    ].filter((g) => g.length),
+  );
   const all = $derived([...daw, ...hwGroups.flat()]);
 
   const current = $derived.by(() => {

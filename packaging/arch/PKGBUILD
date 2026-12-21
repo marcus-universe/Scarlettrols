@@ -1,0 +1,54 @@
+# Maintainer: Marcus Universe
+# Native Arch Linux package (no AppImage/FUSE needed). Not on the AUR:
+#   git clone https://github.com/marcus-universe/Scarlettrols.git
+#   cd Scarlettrols/packaging/arch && makepkg -si
+# Prebuilt packages are attached to every GitHub release (sudo pacman -U <url>).
+
+pkgname=scarlettrols
+pkgver=0.2.0
+pkgrel=1
+pkgdesc='Mixer, routing, loopback and patchbay for Focusrite Scarlett, Clarett and Vocaster interfaces'
+arch=('x86_64')
+url='https://github.com/marcus-universe/Scarlettrols'
+license=('GPL-3.0-or-later')
+depends=('webkit2gtk-4.1' 'gtk3' 'alsa-lib' 'libayatana-appindicator' 'hicolor-icon-theme')
+makedepends=('bun' 'rust' 'git')
+optdepends=('pipewire-pulse: show where loopback channels appear in PipeWire (pactl)'
+            'fcp-support: needed for Scarlett 4th Gen 16i16, 18i16 and 18i20')
+options=('!lto' '!debug')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+_srcdir() {
+  # GitHub names the folder after the repository
+  echo "$srcdir/Scarlettrols-$pkgver"
+}
+
+prepare() {
+  cd "$(_srcdir)"
+  export CARGO_HOME="$srcdir/cargo-home"
+  bun install --frozen-lockfile
+  cargo fetch --locked --manifest-path src-tauri/Cargo.toml --target "$(rustc --print host-tuple)"
+}
+
+build() {
+  cd "$(_srcdir)"
+  export CARGO_HOME="$srcdir/cargo-home"
+  # keep build paths out of the binary
+  export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$srcdir=/build"
+  bun tauri build --no-bundle -- --frozen
+}
+
+package() {
+  cd "$(_srcdir)"
+  install -Dm755 src-tauri/target/release/scarlettrols "$pkgdir/usr/bin/scarlettrols"
+  # Tauri looks for resources in /usr/lib/<productName> when installed to /usr/bin
+  install -d "$pkgdir/usr/lib/Scarlettrols/demo"
+  install -m644 demo/*.state "$pkgdir/usr/lib/Scarlettrols/demo/"
+  install -Dm644 packaging/linux/scarlettrols.desktop "$pkgdir/usr/share/applications/scarlettrols.desktop"
+  install -Dm644 src-tauri/icons/32x32.png "$pkgdir/usr/share/icons/hicolor/32x32/apps/scarlettrols.png"
+  install -Dm644 src-tauri/icons/128x128.png "$pkgdir/usr/share/icons/hicolor/128x128/apps/scarlettrols.png"
+  install -Dm644 src-tauri/icons/128x128@2x.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/scarlettrols.png"
+  install -Dm644 assets/logo.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/scarlettrols.svg"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

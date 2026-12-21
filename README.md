@@ -5,7 +5,7 @@
 <h1 align="center">Scarlettrols</h1>
 
 <p align="center">
-  <b>Mixer, routing, loopback and patchbay for the Focusrite Scarlett 18i20 (3rd Gen) on Linux.</b><br>
+  <b>Mixer, routing, loopback and patchbay for Focusrite Scarlett, Clarett and Vocaster interfaces on Linux.</b><br>
   A Focusrite-Control-style app that talks straight to the kernel's ALSA driver – no root, no daemon.
 </p>
 
@@ -36,10 +36,10 @@
 
 | Area | What you get |
 |---|---|
-| **Output Routing** | Every output (Monitor 1-2, Line 3-4 … 9-10, S/PDIF, ADAT, Loopback) with level, meter, MUTE, DIM, STEREO and a source menu: *Playback (DAW) · Hardware input · Custom Mix · Off* |
-| **Mixer** | Custom mixes with up to 25 channels: pan, fader, dB entry, mute/solo, meters; double-click resets to 0 dB |
-| **Input Settings** | LINE/INST, AIR, PAD, 48V per group, clock source, sync status, Digital I/O mode, speaker switching, monitor controls, talkback |
-| **Loopback** | Record any mix again through free capture channels (default PCM 9/10, more pairs possible); shows where the channels appear in PipeWire |
+| **Output Routing** | Every output of your interface (monitor, line, headphones, S/PDIF, ADAT, loopback) with level, meter, MUTE, DIM, STEREO and a source menu: *Playback (DAW) · Hardware input · Custom Mix · Off* |
+| **Mixer** | Custom mixes with as many channels as the hardware mixer has (up to 25 on the 18i20 3rd Gen): pan, fader, dB entry, mute/solo, meters; double-click resets to 0 dB |
+| **Input Settings** | LINE/INST, AIR (incl. Presence + Drive), PAD, gain, Autogain, SAFE, input mute, 48V, clock source, sync status, Digital I/O mode, speaker switching, monitor controls, talkback |
+| **Loopback** | Record any mix again through free capture channels (18i20 3rd Gen: PCM 9/10, others: the last pair; more pairs possible); shows where the channels appear in PipeWire |
 | **Patchbay** | Every source and sink as a jack, every connection as a cable – drag to connect, double-click to disconnect, optional custom channel names |
 | **Two view modes** | *Classic* (like Focusrite Control) and *Control 2* (navigation on the left, monitor column on the right) |
 | **Presets & names** | Save/load presets; import channel names and mute states from a Focusrite Control setup file (`.ff`) |
@@ -56,11 +56,31 @@
   <img src="docs/screenshots/themes-grid.webp" width="820" alt="Six of the included themes">
 </p>
 
+## Supported interfaces
+
+| Support | Models | Kernel |
+|---|---|---|
+| **Full** – routing, mixer, loopback, patchbay, inputs | Scarlett 2nd Gen 6i6, 18i8, 18i20 · Scarlett 3rd Gen 4i4, 8i6, 18i8, 18i20 · Clarett USB and Clarett+ 2Pre, 4Pre, 8Pre | 6.7+ |
+| | Scarlett 4th Gen 4i4 | 6.8+ |
+| | Scarlett 4th Gen 16i16, 18i16, 18i20 | 6.14+ and [fcp-support](https://github.com/geoffreybennett/fcp-support) |
+| **Basic** – inputs, direct monitor, small mixer | Scarlett 3rd Gen Solo, 2i2 · Scarlett 4th Gen Solo, 2i2 (6.8+) · Vocaster One, Two (6.10+, no DSP editor) | see left |
+| **Not supported** | Scarlett 1st Gen (different driver – use [alsa-scarlett-gui](https://github.com/geoffreybennett/alsa-scarlett-gui)); models without a software mixer work without any app | – |
+
+Tested on hardware: **Scarlett 18i20 3rd Gen**. All other models are implemented from the driver's controls and tested with the demo states of every model – [reports](https://github.com/marcus-universe/Scarlettrols/issues) are welcome. If several Focusrite interfaces are connected, the first one is used.
+
 ## Installation
 
-Packages for Debian/Ubuntu (`.deb`), Fedora/openSUSE (`.rpm`) and an AppImage are attached to each [release](https://github.com/marcus-universe/Scarlettrols/releases). The [download page](https://marcus-universe.github.io/Scarlettrols/en/download) has the command for your distribution.
+Each [release](https://github.com/marcus-universe/Scarlettrols/releases) has packages for Debian/Ubuntu (`.deb`), Fedora/openSUSE (`.rpm`), **Arch Linux** (`.pkg.tar.zst`, native – no FUSE needed) and an AppImage. The [download page](https://marcus-universe.github.io/Scarlettrols/en/download) has the command for your distribution.
 
-**Requirements:** x86_64 Linux, WebKitGTK 4.1, Linux 6.7 or newer (the Scarlett2 mixer driver is enabled by default; older kernels need `options snd_usb_audio device_setup=1` in `/etc/modprobe.d/`). PipeWire is recommended; use the **Pro Audio** profile for loopback.
+**Arch Linux / CachyOS / EndeavourOS / Manjaro** (not on the AUR):
+
+```sh
+sudo pacman -U https://github.com/marcus-universe/Scarlettrols/releases/download/v0.2.0/scarlettrols-0.2.0-1-x86_64.pkg.tar.zst
+# or build it yourself
+git clone https://github.com/marcus-universe/Scarlettrols.git && cd Scarlettrols/packaging/arch && makepkg -si
+```
+
+**Requirements:** x86_64 Linux, WebKitGTK 4.1 and the kernel version from the table above (older kernels before 6.7 need `options snd_usb_audio device_setup=1` in `/etc/modprobe.d/`). PipeWire is recommended; use the **Pro Audio** profile for loopback.
 
 ### Build from source
 
@@ -79,6 +99,7 @@ Tauri 2 build dependencies (WebKitGTK 4.1, libayatana-appindicator, librsvg, als
 |---|---|
 | `scarlettrols` | live: reads and writes the interface |
 | `scarlettrols --read-only` | reads live, refuses every write |
+| `scarlettrols --demo` · `--demo-model "Scarlett Gen 4 2i2"` | demo without hardware (any bundled model, see `demo/`) |
 | `scarlettrols --demo-file <alsactl.state>` | works on a saved state file only, no hardware needed |
 | `--view inputs\|mixer\|routing\|patchbay` · `--view-mode classic\|control2` · `--theme <id>` · `--lang <code>` · `--settings` | start options |
 
@@ -90,8 +111,8 @@ Mute/solo, stereo/mono view, loopback channels and channel names cannot be store
 
 A loopback is a pair of PCM capture channels that receives a mix instead of an input. What PipeWire shows depends on the card profile:
 
-- **Pro Audio** (recommended): all 20 channels as `AUX0…AUX19` (PCM n = `AUX(n-1)`, loopback on PCM 9/10 = `AUX8/AUX9`).
-- **HiFi** (UCM): named devices, but channels 9/10 are not offered – put the loopback on 13/14 (ADAT), 11/12 (S/PDIF) or 19/20 instead.
+- **Pro Audio** (recommended): every capture channel as `AUX0…` (PCM n = `AUX(n-1)`; on the 18i20 3rd Gen the loopback on PCM 9/10 is `AUX8/AUX9`).
+- **HiFi** (UCM): named devices; on the 18i20 3rd Gen channels 9/10 are not offered – put the loopback on 13/14 (ADAT), 11/12 (S/PDIF) or 19/20 instead.
 
 ## Development
 
@@ -99,10 +120,12 @@ A loopback is a pair of PCM capture channels that receives a mix instead of an i
 bun install
 SCARLETTROLS_MODE=demo bun run tauri dev   # UI without hardware
 bun run check                              # svelte-check + TypeScript
-bun test ./tests                           # model tests (pan law, mixes, loopback, patchbay, i18n)
+bun test ./tests                           # model tests for every model (pan law, mixes, loopback, patchbay, i18n)
 cd src-tauri && cargo test                 # parser tests
 bun tauri build --no-bundle                # release binary
 ```
+
+Run `cargo test -- --ignored export_fixture` in `src-tauri` after adding a demo state; it writes the test fixtures.
 
 Before testing on real hardware, save the device state and restore it afterwards:
 
@@ -115,7 +138,7 @@ Project rules for contributors and coding agents are in [AGENTS.md](AGENTS.md). 
 
 ## Credits and license
 
-The knowledge about the driver controls comes from [alsa-scarlett-gui](https://github.com/geoffreybennett/alsa-scarlett-gui) by Geoffrey D. Bennett. Licensed under **GPL-3.0-or-later**.
+The knowledge about the driver controls, and the demo states in `demo/`, come from [alsa-scarlett-gui](https://github.com/geoffreybennett/alsa-scarlett-gui) by Geoffrey D. Bennett (GPL-3.0-or-later), who also wrote the Scarlett2 and FCP kernel drivers. Scarlettrols is licensed under **GPL-3.0-or-later**.
 
 ---
 

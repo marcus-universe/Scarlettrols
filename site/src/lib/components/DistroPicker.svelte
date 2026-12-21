@@ -17,26 +17,29 @@
     apt: "download.cmd.apt",
     dnf: "download.cmd.dnf",
     zypper: "download.cmd.zypper",
-    fuse: "download.cmd.fuse",
+    pacman: "download.cmd.pacman",
+    makepkg: "download.cmd.makepkg",
     appimage: "download.cmd.appimage",
   }
   const installLabel: Record<string, MessageKey | undefined> = {
     dnf: "download.label.dnf",
     zypper: "download.label.zypper",
-    fuse: "download.label.fuse",
+    pacman: "download.label.pacman",
+    makepkg: "download.label.makepkg",
     appimage: "download.label.appimage",
   }
   const removeName: Record<string, MessageKey> = {
     apt: "download.cmd.removeApt",
     dnf: "download.cmd.removeDnf",
     zypper: "download.cmd.removeZypper",
+    pacman: "download.cmd.removePacman",
     appimage: "download.cmd.removeAppimage",
   }
   const labelFor = (id: string) => {
     const key = installLabel[id]
     return key ? i18n.m[key] : undefined
   }
-  const packageFile = { deb: ASSETS.deb, rpm: ASSETS.rpm, appimage: ASSETS.appImage } as const
+  const packageFile = { deb: ASSETS.deb, rpm: ASSETS.rpm, pkg: ASSETS.arch, appimage: ASSETS.appImage } as const
 </script>
 
 <Tabs hiddenUntilFound bind:value={() => value, (next) => next && (value = next as DistroId)} class="distro-tabs">

@@ -93,12 +93,18 @@ fn get_str<'a>(block: &'a [(String, Node)], key: &str) -> Option<&'a str> {
     }
 }
 
-/// Parse the first `state.<card> { ... }` section of an alsactl state file.
+/// Parse the biggest `state.<card> { ... }` section of an alsactl state file
+/// (saved states may contain more than one card).
 pub fn parse_state(src: &str) -> Result<Vec<Control>> {
     let tokens = tokenize(src);
     let mut pos = 0;
     let top = parse_block(&tokens, &mut pos)?;
-    let Some((_, Node::Block(card))) = top.iter().find(|(k, _)| k.starts_with("state.")) else {
+    let Some(card) = top
+        .iter()
+        .filter(|(k, _)| k.starts_with("state."))
+        .filter_map(|(_, n)| if let Node::Block(b) = n { Some(b) } else { None })
+        .max_by_key(|b| b.len())
+    else {
         bail!("no state.<card> section found");
     };
 
@@ -192,7 +198,9 @@ pub fn parse_state(src: &str) -> Result<Vec<Control>> {
             step,
             db_min: db("dbmin"),
             db_max: db("dbmax"),
+            db_linear: get_str(comment, "tlv").is_some_and(|t| t.starts_with("00000002")),
             items,
+            labels: Vec::new(),
             readable: access.contains("read"),
             writable: access.contains("write"),
             volatile: access.contains("volatile"),
@@ -235,7 +243,17 @@ mod fixture {
     #[ignore]
     fn export_fixture() {
         let c = super::parse_state(include_str!("../../demo/Scarlett Gen 3 18i20.state")).unwrap();
-        std::fs::create_dir_all("../tests/fixtures").unwrap();
+        std::fs::create_dir_all("../tests/fixtures/models").unwrap();
         std::fs::write("../tests/fixtures/controls.json", serde_json::to_string(&c).unwrap()).unwrap();
+        // one fixture per bundled demo model
+        for entry in std::fs::read_dir("../demo").unwrap().flatten() {
+            let path = entry.path();
+            if path.extension().is_none_or(|e| e != "state") {
+                continue;
+            }
+            let c = super::parse_state(&std::fs::read_to_string(&path).unwrap()).unwrap();
+            let stem = path.file_stem().unwrap().to_string_lossy().into_owned();
+            std::fs::write(format!("../tests/fixtures/models/{stem}.json"), serde_json::to_string(&c).unwrap()).unwrap();
+        }
     }
 }

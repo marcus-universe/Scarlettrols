@@ -1,21 +1,19 @@
 <script lang="ts">
   import { asset } from "$app/paths"
-  import FaderBank from "#lib/components/illustrations/FaderBank.svelte"
+  import HeroVideo from "#lib/components/HeroVideo.svelte"
   import Knob from "#lib/components/illustrations/Knob.svelte"
-  import LevelMeter from "#lib/components/illustrations/LevelMeter.svelte"
   import PatchCable from "#lib/components/illustrations/PatchCable.svelte"
   import Spectrum from "#lib/components/illustrations/Spectrum.svelte"
   import Waveform from "#lib/components/illustrations/Waveform.svelte"
-  import Rich from "#lib/components/Rich.svelte"
   import Screenshot from "#lib/components/Screenshot.svelte"
   import Seo from "#lib/components/Seo.svelte"
+  import SupportedInterfaces from "#lib/components/SupportedInterfaces.svelte"
   import Wordmark from "#lib/components/Wordmark.svelte"
   import { GITHUB_PATH } from "#lib/components/icons.ts"
-  import { LICENSE_NAME, REPO_URL, THEMES } from "#lib/config.ts"
+  import { LICENSE_NAME, REPO_URL, SUPPORTED_MODEL_COUNT, THEMES } from "#lib/config.ts"
   import { LOCALES, LOCALE_NAMES, htmlLang, type MessageKey } from "#lib/i18n/index.ts"
   import { useI18n } from "#lib/i18n/use.svelte.ts"
   import { localeHref } from "#lib/paths.ts"
-  import { Toggle } from "@ui-sdk/svelte/toggle"
 
   const i18n = useI18n()
   const m = $derived(i18n.m)
@@ -44,11 +42,6 @@
   ] as const
 
   const key = (k: string) => k as MessageKey
-
-  let paused = $state(false)
-  $effect(() => {
-    document.documentElement.toggleAttribute("data-motion-paused", paused)
-  })
 </script>
 
 <Seo title={m["home.meta.title"]} description={m["home.meta.description"]} locale={i18n.locale} pageId="home" />
@@ -56,12 +49,10 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-bg" aria-hidden="true">
     <div class="grid-lines"></div>
-    <Spectrum class="hero-spectrum" bands={64} />
   </div>
 
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <p class="kicker">{m["home.hero.eyebrow"]}</p>
       <h1 id="hero-title">
         <img class="hero-logo" src={asset("logo.svg")} alt="" width="88" height="88" fetchpriority="high" />
         <Wordmark />
@@ -80,28 +71,16 @@
         </a>
       </div>
       <p class="hero-meta">{i18n.t("home.hero.meta", { license: LICENSE_NAME })}</p>
+      <p class="hero-disclaimer"><span aria-hidden="true">*</span>{m["home.hero.disclaimer"]}</p>
     </div>
 
     <div class="hero-visual">
-      <div class="deco deco-meters" aria-hidden="true">
-        <LevelMeter level={0.78} />
-        <LevelMeter level={0.66} delay={-0.6} />
-      </div>
-      <div class="deco deco-knob" aria-hidden="true"><Knob value={0.62} label="GAIN" /></div>
-      <div class="deco deco-faders" aria-hidden="true"><FaderBank values={[0.7, 0.5, 0.82, 0.38]} /></div>
-      <div class="hero-shot">
-        <Screenshot id="control2Mixer" eager />
-      </div>
-      <Waveform class="hero-wave" bars={88} />
-      <Toggle class="motion-toggle" bind:pressed={paused}>
-        <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
-        <span>{m["home.motion.pause"]}</span>
-      </Toggle>
+      <HeroVideo />
     </div>
   </div>
 
   <dl class="wrap stats" aria-label={m["home.stats.label"]}>
-    <div><dt>{m["home.stats.inputs"]}</dt><dd>25</dd></div>
+    <div><dt>{m["home.stats.interfaces"]}</dt><dd>{SUPPORTED_MODEL_COUNT}</dd></div>
     <div><dt>{m["home.stats.themes"]}</dt><dd>21</dd></div>
     <div><dt>{m["home.stats.languages"]}</dt><dd>10</dd></div>
     <div><dt>{m["home.stats.root"]}</dt><dd>0</dd></div>
@@ -118,22 +97,31 @@
     <h2 class="section-title" id="features-title">{m["home.features.title"]}</h2>
     <p class="section-lead">{m["home.features.text"]}</p>
 
-    <div class="features">
-      <ul class="feature-grid">
-        {#each features as feature (feature.id)}
-          <li class="card feature reveal">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d={feature.icon} /></svg>
-            </span>
-            <h3>{m[key(`home.features.${feature.id}.title`)]}</h3>
-            <p>{m[key(`home.features.${feature.id}.text`)]}</p>
-          </li>
-        {/each}
-      </ul>
-      <div class="feature-shot reveal">
-        <Screenshot id="classicInputs" />
-      </div>
+    <ul class="feature-grid">
+      {#each features as feature (feature.id)}
+        <li class="card feature reveal">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d={feature.icon} /></svg>
+          </span>
+          <h3>{m[key(`home.features.${feature.id}.title`)]}</h3>
+          <p>{m[key(`home.features.${feature.id}.text`)]}</p>
+        </li>
+      {/each}
+    </ul>
+  </div>
+</section>
+
+<section class="section supported" aria-labelledby="supported-title">
+  <div class="wrap">
+    <p class="kicker">{m["home.supported.kicker"]}</p>
+    <h2 class="section-title" id="supported-title">{m["home.supported.title"]}</h2>
+    <p class="section-lead">{i18n.t("home.supported.text", { count: SUPPORTED_MODEL_COUNT })}</p>
+    <div class="supported-list reveal">
+      <SupportedInterfaces idPrefix="home-supported" />
     </div>
+    <p class="supported-more">
+      <a href={localeHref(i18n.locale, "docs", "#devices")}>{m["home.supported.docsLink"]}</a>
+    </p>
   </div>
 </section>
 
@@ -145,12 +133,12 @@
     <p class="section-lead">{m["home.views.text"]}</p>
     <div class="view-pair">
       <article class="view-card reveal">
-        <Screenshot id="classicRouting" />
+        <Screenshot id="classicMixer" />
         <h3><span class="badge">01</span>{m["home.views.classic"]}</h3>
         <p>{m["home.views.classicText"]}</p>
       </article>
       <article class="view-card reveal">
-        <Screenshot id="control2Routing" />
+        <Screenshot id="control2Mixer" />
         <h3><span class="badge">02</span>{m["home.views.control2"]}</h3>
         <p>{m["home.views.control2Text"]}</p>
       </article>
@@ -292,15 +280,6 @@
     mask-image: radial-gradient(ellipse 80% 70% at 60% 30%, black, transparent 75%);
   }
 
-  .hero-bg :global(.hero-spectrum) {
-    position: absolute;
-    inset-inline: 0;
-    inset-block-end: 0;
-    inline-size: 100%;
-    block-size: 9rem;
-    opacity: 0.35;
-  }
-
   .hero-inner {
     display: grid;
     gap: clamp(2.5rem, 2rem + 3vw, 4rem);
@@ -372,130 +351,17 @@
   }
 
   .hero-visual {
-    position: relative;
-    padding: 2.5rem 1.5rem 3.5rem;
-  }
-
-  .hero-shot {
-    position: relative;
-    z-index: 1;
     max-inline-size: 40rem;
+    inline-size: 100%;
     margin-inline: auto;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-shot {
-      animation: float 9s ease-in-out infinite alternate;
-    }
-  }
-
-  @keyframes float {
-    from {
-      transform: translateY(0);
-    }
-    to {
-      transform: translateY(-10px);
-    }
-  }
-
-  .deco {
-    position: absolute;
-    z-index: 2;
-    padding: 0.75rem;
-    border-radius: 0.9rem;
-    background: color-mix(in oklab, var(--color-ink-800) 88%, transparent);
-    border: 1px solid var(--color-ink-600);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 1rem 2.5rem -1rem rgb(0 0 0 / 0.8);
-  }
-
-  .deco-meters {
+  .hero-disclaimer {
     display: flex;
-    gap: 0.35rem;
-    inset-inline-start: 0;
-    inset-block-start: 18%;
-    inline-size: 3.4rem;
-  }
-
-  .deco-meters :global(svg) {
-    inline-size: 100%;
-    block-size: 9rem;
-  }
-
-  .deco-knob {
-    inset-inline-end: 0;
-    inset-block-start: 0;
-    inline-size: 5.5rem;
-  }
-
-  .deco-faders {
-    inset-inline-end: 6%;
-    inset-block-end: 0.5rem;
-    inline-size: 8.5rem;
-  }
-
-  .hero-visual :global(.hero-wave) {
-    position: absolute;
-    inset-inline: 0;
-    inset-block-end: 1.5rem;
-    block-size: 3.5rem;
-    inline-size: 100%;
-    color: color-mix(in oklab, var(--color-ink-500) 70%, transparent);
-    --sweep: 528px;
-  }
-
-  @media (width < 40rem) {
-    .hero-visual {
-      padding-inline: 0.5rem;
-    }
-    .deco-meters {
-      inline-size: 2.6rem;
-      inset-inline-start: -0.25rem;
-    }
-    .deco-meters :global(svg) {
-      block-size: 6rem;
-    }
-    .deco-knob {
-      inline-size: 4rem;
-    }
-    .deco-faders {
-      inline-size: 6rem;
-    }
-  }
-
-  .hero-visual :global(.motion-toggle) {
-    position: absolute;
-    inset-inline-start: 0;
-    inset-block-end: -0.5rem;
-    z-index: 3;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    min-block-size: 2.25rem;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    border: 1px solid var(--color-ink-500);
-    background: var(--color-ink-850);
-    color: var(--color-ink-100);
-    font: inherit;
-    font-size: 0.85rem;
-    cursor: pointer;
-  }
-
-  .hero-visual :global(.motion-toggle[data-pressed]) {
-    border-color: var(--color-brand-text);
-    color: #fff;
-  }
-
-  .hero-visual :global(.motion-toggle svg) {
-    inline-size: 0.9rem;
-    block-size: 0.9rem;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-visual :global(.motion-toggle) {
-      display: none;
-    }
+    gap: 0.3rem;
+    margin-block: 0.5rem 0;
+    font-size: 0.8rem;
+    color: var(--color-ink-400);
   }
 
   .stats {
@@ -537,23 +403,6 @@
     opacity: 0.8;
   }
 
-  .features {
-    display: grid;
-    gap: 1.5rem;
-    margin-block-start: 3rem;
-    align-items: start;
-  }
-
-  @media (width >= 64rem) {
-    .features {
-      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    }
-    .feature-shot {
-      position: sticky;
-      inset-block-start: 6rem;
-    }
-  }
-
   .feature-grid,
   .hardware-grid {
     list-style: none;
@@ -562,6 +411,45 @@
     display: grid;
     gap: 1rem;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  }
+
+  .feature-grid {
+    margin-block-start: 3rem;
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto auto 1fr;
+  }
+
+  @media (width >= 40rem) {
+    .feature-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 64rem) {
+    .feature-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .feature {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .supported-list {
+    margin-block-start: 3rem;
+  }
+
+  .supported-more {
+    margin-block: 1.5rem 0;
+  }
+
+  .supported-more a {
+    color: #fff;
+    text-decoration-color: var(--color-brand-text);
+    text-underline-offset: 0.2em;
   }
 
   .feature,

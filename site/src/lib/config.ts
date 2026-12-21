@@ -1,4 +1,4 @@
-export const VERSION = "0.1.0"
+export const VERSION = "0.2.0"
 export const REPO_OWNER = "marcus-universe"
 export const REPO_NAME = "Scarlettrols"
 export const REPO_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}`
@@ -6,6 +6,7 @@ export const RELEASES_URL = `${REPO_URL}/releases`
 export const ISSUES_URL = `${REPO_URL}/issues`
 export const SITE_URL = `https://${REPO_OWNER}.github.io/${REPO_NAME}`
 export const ALSA_SCARLETT_GUI_URL = "https://github.com/geoffreybennett/alsa-scarlett-gui"
+export const FCP_SUPPORT_URL = "https://github.com/geoffreybennett/fcp-support"
 export const LICENSE_NAME = "GPL-3.0-or-later"
 export const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`
 
@@ -13,6 +14,7 @@ export const ASSETS = {
   deb: `Scarlettrols_${VERSION}_amd64.deb`,
   rpm: `Scarlettrols-${VERSION}-1.x86_64.rpm`,
   appImage: `Scarlettrols_${VERSION}_amd64.AppImage`,
+  arch: `scarlettrols-${VERSION}-1-x86_64.pkg.tar.zst`,
 } as const
 
 export const PACKAGE_NAME = "scarlettrols"
@@ -32,7 +34,7 @@ const appImageInstall = [
 const appImageRemove = `rm ~/Applications/${ASSETS.appImage}`
 
 export type DistroId = "debian" | "fedora" | "arch" | "other"
-export type PackageKind = "deb" | "rpm" | "appimage"
+export type PackageKind = "deb" | "rpm" | "pkg" | "appimage"
 
 export interface Command {
   id: string
@@ -80,12 +82,12 @@ export const DISTROS: readonly Distro[] = [
     id: "arch",
     name: "Arch / CachyOS",
     family: "Arch Linux, CachyOS, Manjaro, EndeavourOS",
-    kind: "appimage",
+    kind: "pkg",
     install: [
-      { id: "fuse", code: "sudo pacman -S --needed fuse2" },
-      { id: "appimage", code: appImageInstall },
+      { id: "pacman", code: `sudo pacman -U ${releaseAssetUrl(ASSETS.arch)}` },
+      { id: "makepkg", code: `git clone ${REPO_URL}.git && cd ${REPO_NAME}/packaging/arch && makepkg -si` },
     ],
-    uninstall: [{ id: "appimage", code: appImageRemove }],
+    uninstall: [{ id: "pacman", code: `sudo pacman -R ${PACKAGE_NAME}` }],
   },
   {
     id: "other",
@@ -162,7 +164,7 @@ export const ENV_VAR = "SCARLETTROLS_MODE=demo|read-only"
 export const CONFIG_DIR = "~/.config/scarlettrols/"
 export const MODPROBE_OPTION = "options snd_usb_audio device_setup=1"
 export const MODPROBE_FILE = "/etc/modprobe.d/scarlett.conf"
-export const USB_ID = "1235:8215"
+export const USB_VENDOR_ID = "1235"
 
 export const THEMES = [
   { family: "Focusrite", count: 1 },
@@ -176,7 +178,51 @@ export const THEMES = [
   { family: "Matcha", count: 4 },
 ] as const
 
+export type SupportTier = "full" | "basic"
+
+export interface InterfaceFamily {
+  id: string
+  series: string
+  tier: SupportTier
+  models: readonly string[]
+  kernel: string
+  fcp?: boolean
+  noDsp?: boolean
+}
+
+export const INTERFACE_FAMILIES: readonly InterfaceFamily[] = [
+  { id: "scarlett-gen2", series: "Scarlett 2nd Gen", tier: "full", models: ["6i6", "18i8", "18i20"], kernel: "6.7" },
+  { id: "scarlett-gen3", series: "Scarlett 3rd Gen", tier: "full", models: ["4i4", "8i6", "18i8", "18i20"], kernel: "6.7" },
+  { id: "scarlett-gen4", series: "Scarlett 4th Gen", tier: "full", models: ["4i4"], kernel: "6.8" },
+  {
+    id: "scarlett-gen4-fcp",
+    series: "Scarlett 4th Gen",
+    tier: "full",
+    models: ["16i16", "18i16", "18i20"],
+    kernel: "6.14",
+    fcp: true,
+  },
+  { id: "clarett-usb", series: "Clarett USB", tier: "full", models: ["2Pre", "4Pre", "8Pre"], kernel: "6.7" },
+  { id: "clarett-plus", series: "Clarett+", tier: "full", models: ["2Pre", "4Pre", "8Pre"], kernel: "6.7" },
+  { id: "scarlett-gen3-small", series: "Scarlett 3rd Gen", tier: "basic", models: ["Solo", "2i2"], kernel: "6.7" },
+  { id: "scarlett-gen4-small", series: "Scarlett 4th Gen", tier: "basic", models: ["Solo", "2i2"], kernel: "6.8" },
+  { id: "vocaster", series: "Vocaster", tier: "basic", models: ["One", "Two"], kernel: "6.10", noDsp: true },
+]
+
+export const SUPPORTED_MODEL_COUNT = INTERFACE_FAMILIES.reduce((sum, family) => sum + family.models.length, 0)
+
+export const TESTED_DEVICE = "Scarlett 18i20 3rd Gen"
+
+export const HERO_VIDEO = {
+  poster: "media/hero-poster.webp",
+  webm: "media/hero-loop.webm",
+  mp4: "media/hero-loop.mp4",
+  width: 1265,
+  height: 1022,
+} as const
+
 export const SCREENSHOTS = {
+  classicMixer: { src: "screenshots/classic-mixer.webp", width: 1265, height: 1022 },
   classicRouting: { src: "screenshots/classic-routing.webp", width: 1265, height: 1022 },
   classicInputs: { src: "screenshots/classic-inputs.webp", width: 1265, height: 1022 },
   control2Mixer: { src: "screenshots/control2-mixer.webp", width: 1265, height: 1022 },

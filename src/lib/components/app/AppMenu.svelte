@@ -7,7 +7,7 @@
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu";
   import * as Field from "$lib/components/ui/field";
   import { Input } from "$lib/components/ui/input";
-  import { APP_NAME, DEVICE_NAME, PRESET_NAME_MAX_LENGTH, PRESET_NAME_PATTERN } from "$lib/config";
+  import { APP_NAME, PRESET_NAME_MAX_LENGTH, PRESET_NAME_PATTERN } from "$lib/config";
   import { t } from "$lib/i18n/index.svelte";
   import { presetSnapshot, presetWrites } from "$lib/model/routing";
   import { device, help } from "$lib/store.svelte";
@@ -176,7 +176,7 @@
   <Dialog.Content>
     <Dialog.Header>
       <Dialog.Title>{APP_NAME} {device.info?.appVersion}</Dialog.Title>
-      <Dialog.Description>{t("about.text", { device: DEVICE_NAME })}</Dialog.Description>
+      <Dialog.Description>{t("about.text", { device: device.model || t("device.generic") })}</Dialog.Description>
     </Dialog.Header>
     <p class="text-muted-foreground">
       {t("about.status", { mode: device.mode, card: device.info?.cardName ?? "–", index: device.info?.cardIndex ?? "–" })}

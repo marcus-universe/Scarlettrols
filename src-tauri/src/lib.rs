@@ -140,6 +140,12 @@ struct StartOptions {
     theme: Option<String>,
     language: Option<String>,
     view_mode: Option<String>,
+    /// demo only: move faders and meters for screen recordings
+    animate: bool,
+    /// select an output in the classic view ("out3")
+    output: Option<String>,
+    /// show a stereo mix in the Control 2 view ("B")
+    mix: Option<String>,
 }
 
 #[tauri::command]
@@ -201,9 +207,16 @@ fn build_tray(app: &tauri::App) -> tauri::Result<()> {
     Ok(())
 }
 
+/// Demo model other than the default one ("Scarlett Gen 4 4i4"); keeps its own app state.
+static DEMO_MODEL: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+
 fn state_file(mode: Mode) -> PathBuf {
     // demo mode never overwrites the state belonging to the real device
-    config_dir().join(if mode == Mode::Demo { "state-demo.json" } else { "state.json" })
+    config_dir().join(match (mode, DEMO_MODEL.get()) {
+        (Mode::Demo, Some(m)) => format!("state-demo-{}.json", m.replace(['/', ' '], "-")),
+        (Mode::Demo, None) => "state-demo.json".into(),
+        _ => "state.json".into(),
+    })
 }
 
 /// App-side state that the hardware cannot store (mute/solo, stereo
@@ -286,7 +299,7 @@ fn pipewire_profile() -> Option<String> {
         if line.starts_with("Card #") {
             in_card = false;
         }
-        if line.contains("Scarlett_18i20") {
+        if line.contains("Name: alsa_card.usb-Focusrite") {
             in_card = true;
         }
         if in_card {
@@ -420,14 +433,19 @@ fn spawn_meter_thread(app: AppHandle, dev: Shared) {
     });
 }
 
+const DEFAULT_DEMO: &str = "Scarlett Gen 3 18i20";
+
 struct Args {
     mode: Mode,
     demo_file: Option<PathBuf>,
+    demo_model: Option<String>,
+    /// logical window size for screenshots ("1265x1022")
+    window_size: Option<(f64, f64)>,
     start: StartOptions,
 }
 
 fn parse_args() -> Args {
-    let mut args = Args { mode: Mode::Live, demo_file: None, start: StartOptions::default() };
+    let mut args = Args { mode: Mode::Live, demo_file: None, demo_model: None, window_size: None, start: StartOptions::default() };
     let mut it = std::env::args().skip(1);
     while let Some(a) = it.next() {
         match a.as_str() {
@@ -437,6 +455,19 @@ fn parse_args() -> Args {
                 args.mode = Mode::Demo;
                 args.demo_file = it.next().map(PathBuf::from);
             }
+            "--demo-model" => {
+                args.mode = Mode::Demo;
+                args.demo_model = it.next();
+            }
+            "--animate" => args.start.animate = true,
+            "--window-size" => {
+                args.window_size = it.next().and_then(|s| {
+                    let (w, h) = s.split_once('x')?;
+                    Some((w.parse().ok()?, h.parse().ok()?))
+                })
+            }
+            "--output" => args.start.output = it.next(),
+            "--mix" => args.start.mix = it.next(),
             "--view" => args.start.view = it.next(),
             "--settings" => args.start.panel = true,
             "--themes" => {
@@ -487,15 +518,25 @@ pub fn run() {
         })
         .setup(move |app| {
             build_tray(app)?;
+            if let (Some((w, h)), Some(win)) = (args.window_size, app.get_webview_window("main")) {
+                let _ = win.set_size(tauri::LogicalSize::new(w, h));
+            }
             let mut device = Device::new(args.mode);
             if args.mode == Mode::Demo {
+                let file = format!("{}.state", args.demo_model.as_deref().unwrap_or(DEFAULT_DEMO));
+                if let Some(m) = args.demo_model.as_ref().filter(|m| *m != DEFAULT_DEMO) {
+                    let _ = DEMO_MODEL.set(m.clone());
+                }
                 let bundled = app
                     .path()
-                    .resolve("demo/Scarlett Gen 3 18i20.state", tauri::path::BaseDirectory::Resource)
+                    .resolve(format!("demo/{file}"), tauri::path::BaseDirectory::Resource)
                     .ok()
                     .filter(|p| p.exists())
-                    .unwrap_or_else(|| PathBuf::from("../demo/Scarlett Gen 3 18i20.state"));
+                    .unwrap_or_else(|| PathBuf::from(format!("../demo/{file}")));
                 device.load_demo(&args.demo_file.clone().unwrap_or(bundled))?;
+                if args.demo_file.is_some() {
+                    device.set_demo_model(args.demo_model.as_deref().unwrap_or(DEFAULT_DEMO));
+                }
             }
             let shared: Shared = Arc::new(Mutex::new(device));
             app.manage(shared.clone());

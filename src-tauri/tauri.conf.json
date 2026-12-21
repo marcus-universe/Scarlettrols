@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Scarlettrols",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "identifier": "dev.marcusuniverse.scarlettrols",
   "build": {
     "beforeDevCommand": "bun run dev",
@@ -39,11 +39,11 @@
       "icons/icon.ico"
     ],
     "resources": {
-      "../demo/Scarlett Gen 3 18i20.state": "demo/Scarlett Gen 3 18i20.state"
+      "../demo/": "demo/"
     },
     "category": "Music",
-    "shortDescription": "Mixer, routing, loopback and patchbay for the Focusrite Scarlett 18i20 3rd Gen",
-    "longDescription": "Community control app for the Focusrite Scarlett 18i20 (3rd Gen) on Linux: output routing, custom mixes, input settings, loopback, patchbay, presets, themes and ten languages. Talks directly to the ALSA Scarlett2 mixer driver. Not an official Focusrite product.",
+    "shortDescription": "Mixer, routing, loopback and patchbay for Focusrite Scarlett, Clarett and Vocaster interfaces",
+    "longDescription": "Community control app for Focusrite Scarlett (2nd–4th Gen), Clarett and Vocaster interfaces on Linux: output routing, custom mixes, input settings, loopback, patchbay, presets, themes and ten languages. Talks directly to the ALSA Scarlett2 and FCP drivers. Not an official Focusrite product.",
     "publisher": "Marcus Universe",
     "homepage": "https://marcus-universe.github.io/Scarlettrols/",
     "license": "GPL-3.0-or-later",

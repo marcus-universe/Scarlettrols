@@ -67,7 +67,7 @@ fn wp_value(key: &str, default: u32) -> u32 {
     let mut v = default;
     for f in files {
         let Ok(s) = std::fs::read_to_string(&f) else { continue };
-        if !s.contains("Scarlett_18i20") {
+        if !(s.contains("Focusrite") || s.contains("Scarlett")) {
             continue;
         }
         for line in s.lines() {
@@ -113,9 +113,9 @@ pub fn set_buffer(n: u32) -> Result<()> {
 fn safe_conf() -> String {
     format!(
         "# Written by Scarlettrols (Safe Mode). Delete this file to turn Safe Mode off.\n\
-         # Bigger ALSA period and headroom for the Scarlett 18i20: fewer dropouts,\n\
-         # more latency. Overrides 50-scarlett-18i20.conf.\n\
-         monitor.alsa.rules = [\n  {{\n    matches = [\n      {{ node.name = \"~alsa_.*Scarlett_18i20.*\" }}\n      {{ node.name = \"~alsa_.*hw_USB.*\" }}\n    ]\n    actions = {{\n      update-props = {{\n        api.alsa.period-size = {SAFE_PERIOD}\n        api.alsa.headroom = {SAFE_HEADROOM}\n      }}\n    }}\n  }}\n]\n"
+         # Bigger ALSA period and headroom for the Focusrite interface: fewer dropouts,\n\
+         # more latency. Overrides other Scarlett drop-ins.\n\
+         monitor.alsa.rules = [\n  {{\n    matches = [\n      {{ node.name = \"~alsa_.*Focusrite.*\" }}\n      {{ node.name = \"~alsa_.*hw_USB.*\" }}\n    ]\n    actions = {{\n      update-props = {{\n        api.alsa.period-size = {SAFE_PERIOD}\n        api.alsa.headroom = {SAFE_HEADROOM}\n      }}\n    }}\n  }}\n]\n"
     )
 }
 
@@ -206,6 +206,6 @@ mod tests {
     fn safe_conf_mentions_scarlett() {
         let c = super::safe_conf();
         assert!(c.contains("api.alsa.headroom = 1024"));
-        assert!(c.contains("Scarlett_18i20"));
+        assert!(c.contains("Focusrite"));
     }
 }

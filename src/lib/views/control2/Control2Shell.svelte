@@ -32,7 +32,7 @@
     patchbay: "view.patchbay",
   };
   const mixes = $derived(mixPairs(device.ctls));
-  let mixId = $state("A");
+  let mixId = $state(ui.startMix ?? "A");
   const mix = $derived(mixes.find((m) => m.id === mixId) ?? mixes[0]);
 </script>
 
