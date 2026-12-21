@@ -24,7 +24,16 @@ jobs:
       run:
         working-directory: site
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout does not support SHA-256 repositories yet,
+      # so the commit is fetched with plain git.
+      - name: Checkout (SHA-256 repository)
+        working-directory: .
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+          git log --oneline -1
 
       - uses: oven-sh/setup-bun@v2
         with:

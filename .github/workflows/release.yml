@@ -1,0 +1,73 @@
+name: Release
+
+# Push a tag like v0.1.0 (or start the workflow by hand with a tag name).
+# Builds deb, rpm and AppImage on an older Ubuntu for broad glibc
+# compatibility and attaches them to a draft release.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to build, e.g. v0.1.0"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      # actions/checkout does not support SHA-256 repositories yet,
+      # so the tag is fetched with plain git.
+      - name: Checkout (SHA-256 repository)
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "refs/tags/${TAG}:refs/tags/${TAG}"
+          git checkout -q "refs/tags/${TAG}"
+          git log --oneline -1
+
+      - name: System dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev \
+            librsvg2-dev libasound2-dev patchelf rpm file
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Check and test
+        run: |
+          bun run check
+          bun run test
+
+      - name: Build bundles
+        run: bun tauri build
+
+      - name: Collect assets
+        run: |
+          mkdir -p dist-release
+          cp src-tauri/target/release/bundle/deb/*.deb \
+             src-tauri/target/release/bundle/rpm/*.rpm \
+             src-tauri/target/release/bundle/appimage/*.AppImage dist-release/
+          cd dist-release && sha256sum * > SHA256SUMS && cat SHA256SUMS
+
+      - name: Create draft release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          name: Scarlettrols ${{ env.TAG }}
+          draft: true
+          body_path: .github/release-notes/${{ env.TAG }}.md
+          files: dist-release/*
