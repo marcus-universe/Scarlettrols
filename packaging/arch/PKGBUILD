@@ -16,7 +16,7 @@ makedepends=('bun' 'rust' 'git')
 optdepends=('pipewire-pulse: show where loopback channels appear in PipeWire (pactl)'
             'fcp-support: needed for Scarlett 4th Gen 16i16, 18i16 and 18i20')
 options=('!lto' '!debug')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+source=("$pkgname-$pkgver.tar.gz::https://github.com/marcus-universe/Scarlettrols/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=('SKIP')
 
 _srcdir() {
