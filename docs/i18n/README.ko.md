@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://scarlettrols.marcus-universe.com/ko/">웹사이트</a> ·
+  🌐 <a href="https://scarlettrols.marcus-universe.com/ko/"><b>scarlettrols.marcus-universe.com</b></a> ·
   <a href="https://scarlettrols.marcus-universe.com/ko/download">다운로드</a> ·
   <a href="https://scarlettrols.marcus-universe.com/ko/docs">문서</a>
 </p>

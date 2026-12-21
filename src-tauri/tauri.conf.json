@@ -45,7 +45,7 @@
     "shortDescription": "Mixer, routing, loopback and patchbay for Focusrite Scarlett, Clarett and Vocaster interfaces",
     "longDescription": "Community control app for Focusrite Scarlett (2nd–4th Gen), Clarett and Vocaster interfaces on Linux: output routing, custom mixes, input settings, loopback, patchbay, presets, themes and ten languages. Talks directly to the ALSA Scarlett2 and FCP drivers. Not an official Focusrite product.",
     "publisher": "Marcus Universe",
-    "homepage": "https://marcus-universe.github.io/Scarlettrols/",
+    "homepage": "https://scarlettrols.marcus-universe.com/",
     "license": "GPL-3.0-or-later",
     "linux": {
       "deb": {

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://scarlettrols.marcus-universe.com/es/">Sitio web</a> ·
+  🌐 <a href="https://scarlettrols.marcus-universe.com/es/"><b>scarlettrols.marcus-universe.com</b></a> ·
   <a href="https://scarlettrols.marcus-universe.com/es/download">Descarga</a> ·
   <a href="https://scarlettrols.marcus-universe.com/es/docs">Documentación</a>
 </p>

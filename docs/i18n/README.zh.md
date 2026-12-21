@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://scarlettrols.marcus-universe.com/zh/">网站</a> ·
+  🌐 <a href="https://scarlettrols.marcus-universe.com/zh/"><b>scarlettrols.marcus-universe.com</b></a> ·
   <a href="https://scarlettrols.marcus-universe.com/zh/download">下载</a> ·
   <a href="https://scarlettrols.marcus-universe.com/zh/docs">文档</a>
 </p>
