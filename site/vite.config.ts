@@ -3,8 +3,9 @@ import { sveltekit } from "@sveltejs/kit/vite"
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig } from "vite"
 
-// GitHub Pages serves the project under /Scarlettrols. BASE_PATH="" builds for the domain root.
-const base = process.env.BASE_PATH ?? "/Scarlettrols"
+// The site is served from the root of its own domain (scarlettrols.marcus-universe.com).
+// BASE_PATH="/Scarlettrols" builds for the github.io project path instead.
+const base = process.env.BASE_PATH ?? ""
 
 export default defineConfig({
   plugins: [

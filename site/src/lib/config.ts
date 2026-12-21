@@ -4,7 +4,9 @@ export const REPO_NAME = "Scarlettrols"
 export const REPO_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}`
 export const RELEASES_URL = `${REPO_URL}/releases`
 export const ISSUES_URL = `${REPO_URL}/issues`
-export const SITE_URL = `https://${REPO_OWNER}.github.io/${REPO_NAME}`
+export const SITE_URL = "https://scarlettrols.marcus-universe.com"
+/** Release files are mirrored onto the website by the Pages workflow. */
+export const DOWNLOAD_URL = `${SITE_URL}/dl`
 export const ALSA_SCARLETT_GUI_URL = "https://github.com/geoffreybennett/alsa-scarlett-gui"
 export const FCP_SUPPORT_URL = "https://github.com/geoffreybennett/fcp-support"
 export const LICENSE_NAME = "GPL-3.0-or-later"
@@ -21,7 +23,7 @@ export const PACKAGE_NAME = "scarlettrols"
 export const BINARY_NAME = "scarlettrols"
 
 export function releaseAssetUrl(file: string): string {
-  return `${REPO_URL}/releases/download/v${VERSION}/${file}`
+  return `${DOWNLOAD_URL}/${file}`
 }
 
 const appImageUrl = releaseAssetUrl(ASSETS.appImage)

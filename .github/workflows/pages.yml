@@ -6,6 +6,9 @@ on:
     paths:
       - "site/**"
       - ".github/workflows/pages.yml"
+  # New release files are mirrored to https://scarlettrols.marcus-universe.com/dl/
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -50,8 +53,22 @@ jobs:
 
       - name: Build
         run: bun run build
+
+      # The download commands on the site point to /dl/<file>. Mirror the files of
+      # the release matching VERSION in site/src/lib/config.ts there and fail if one the site expects is missing.
+      - name: Mirror release files
         env:
-          BASE_PATH: /Scarlettrols
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^export const VERSION = "\(.*\)"$/\1/p' src/lib/config.ts)
+          mkdir -p build/dl
+          gh release download "v$version" --repo "$GITHUB_REPOSITORY" --dir build/dl
+          for f in "Scarlettrols_${version}_amd64.deb" "Scarlettrols-${version}-1.x86_64.rpm" \
+                   "Scarlettrols_${version}_amd64.AppImage" "scarlettrols-${version}-1-x86_64.pkg.tar.zst" SHA256SUMS; do
+            test -f "build/dl/$f" || { echo "::error::release file $f missing (site expects v$version)"; exit 1; }
+          done
+          (cd build/dl && sha256sum -c SHA256SUMS)
+          ls -l build/dl
 
       - uses: actions/configure-pages@v5
 

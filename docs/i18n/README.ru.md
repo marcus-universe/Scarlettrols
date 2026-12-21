@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://marcus-universe.github.io/Scarlettrols/ru/">Сайт</a> ·
-  <a href="https://marcus-universe.github.io/Scarlettrols/ru/download">Скачать</a> ·
-  <a href="https://marcus-universe.github.io/Scarlettrols/ru/docs">Документация</a>
+  <a href="https://scarlettrols.marcus-universe.com/ru/">Сайт</a> ·
+  <a href="https://scarlettrols.marcus-universe.com/ru/download">Скачать</a> ·
+  <a href="https://scarlettrols.marcus-universe.com/ru/docs">Документация</a>
 </p>
 
 <p align="center">
@@ -70,12 +70,12 @@
 
 ## Установка
 
-К каждому [релизу](https://github.com/marcus-universe/Scarlettrols/releases) приложены пакеты для Debian/Ubuntu (`.deb`), Fedora/openSUSE (`.rpm`), **Arch Linux** (`.pkg.tar.zst`, нативный – FUSE не нужен) и AppImage. На [странице загрузки](https://marcus-universe.github.io/Scarlettrols/ru/download) показана команда для вашего дистрибутива.
+К каждому [релизу](https://github.com/marcus-universe/Scarlettrols/releases) приложены пакеты для Debian/Ubuntu (`.deb`), Fedora/openSUSE (`.rpm`), **Arch Linux** (`.pkg.tar.zst`, нативный – FUSE не нужен) и AppImage. На [странице загрузки](https://scarlettrols.marcus-universe.com/ru/download) показана команда для вашего дистрибутива.
 
 **Arch Linux / CachyOS / EndeavourOS / Manjaro** (нет в AUR):
 
 ```sh
-sudo pacman -U https://github.com/marcus-universe/Scarlettrols/releases/download/v0.2.0/scarlettrols-0.2.0-1-x86_64.pkg.tar.zst
+sudo pacman -U https://scarlettrols.marcus-universe.com/dl/scarlettrols-0.2.0-1-x86_64.pkg.tar.zst
 # или соберите сами
 git clone https://github.com/marcus-universe/Scarlettrols.git && cd Scarlettrols/packaging/arch && makepkg -si
 ```
@@ -91,7 +91,7 @@ bun install
 bun tauri build          # пакеты в src-tauri/target/release/bundle/
 ```
 
-Зависимости сборки Tauri 2 (WebKitGTK 4.1, libayatana-appindicator, librsvg, alsa-lib, Rust) для каждого дистрибутива перечислены на [странице загрузки](https://marcus-universe.github.io/Scarlettrols/ru/download).
+Зависимости сборки Tauri 2 (WebKitGTK 4.1, libayatana-appindicator, librsvg, alsa-lib, Rust) для каждого дистрибутива перечислены на [странице загрузки](https://scarlettrols.marcus-universe.com/ru/download).
 
 ## Использование
 

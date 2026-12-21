@@ -3,20 +3,21 @@ import {
   ASSETS,
   DISTROS,
   INTERFACE_FAMILIES,
+  DOWNLOAD_URL,
   REPO_URL,
   SUPPORTED_MODEL_COUNT,
   VERSION,
   releaseAssetUrl,
 } from "../src/lib/config"
 
-test("release assets follow the GitHub release pattern", () => {
+test("release assets are served from the website domain", () => {
   expect(releaseAssetUrl(ASSETS.deb)).toBe(
-    `https://github.com/marcus-universe/Scarlettrols/releases/download/v${VERSION}/Scarlettrols_${VERSION}_amd64.deb`,
+    `https://scarlettrols.marcus-universe.com/dl/Scarlettrols_${VERSION}_amd64.deb`,
   )
   expect(ASSETS.rpm).toBe(`Scarlettrols-${VERSION}-1.x86_64.rpm`)
   expect(ASSETS.appImage).toBe(`Scarlettrols_${VERSION}_amd64.AppImage`)
   expect(releaseAssetUrl(ASSETS.arch)).toBe(
-    `https://github.com/marcus-universe/Scarlettrols/releases/download/v${VERSION}/scarlettrols-${VERSION}-1-x86_64.pkg.tar.zst`,
+    `https://scarlettrols.marcus-universe.com/dl/scarlettrols-${VERSION}-1-x86_64.pkg.tar.zst`,
   )
 })
 
@@ -39,7 +40,7 @@ test("the supported interface count covers every listed model", () => {
 test("every package install command points at a release asset", () => {
   for (const distro of DISTROS) {
     const all = distro.install.map((c) => c.code).join("\n")
-    if (distro.kind !== "appimage") expect(all).toContain(`${REPO_URL}/releases/download/v${VERSION}/`)
+    if (distro.kind !== "appimage") expect(all).toContain(`${DOWNLOAD_URL}/`)
     expect(distro.uninstall.length).toBeGreaterThan(0)
   }
 })

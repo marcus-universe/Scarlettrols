@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://marcus-universe.github.io/Scarlettrols/zh/">网站</a> ·
-  <a href="https://marcus-universe.github.io/Scarlettrols/zh/download">下载</a> ·
-  <a href="https://marcus-universe.github.io/Scarlettrols/zh/docs">文档</a>
+  <a href="https://scarlettrols.marcus-universe.com/zh/">网站</a> ·
+  <a href="https://scarlettrols.marcus-universe.com/zh/download">下载</a> ·
+  <a href="https://scarlettrols.marcus-universe.com/zh/docs">文档</a>
 </p>
 
 <p align="center">
@@ -70,12 +70,12 @@
 
 ## 安装
 
-每个[发行版本](https://github.com/marcus-universe/Scarlettrols/releases)都附带 Debian/Ubuntu (`.deb`)、Fedora/openSUSE (`.rpm`)、**Arch Linux** (`.pkg.tar.zst`，原生——无需 FUSE) 软件包以及 AppImage。[下载页面](https://marcus-universe.github.io/Scarlettrols/zh/download)会显示适用于你所用发行版的命令。
+每个[发行版本](https://github.com/marcus-universe/Scarlettrols/releases)都附带 Debian/Ubuntu (`.deb`)、Fedora/openSUSE (`.rpm`)、**Arch Linux** (`.pkg.tar.zst`，原生——无需 FUSE) 软件包以及 AppImage。[下载页面](https://scarlettrols.marcus-universe.com/zh/download)会显示适用于你所用发行版的命令。
 
 **Arch Linux / CachyOS / EndeavourOS / Manjaro** (不在 AUR 中)：
 
 ```sh
-sudo pacman -U https://github.com/marcus-universe/Scarlettrols/releases/download/v0.2.0/scarlettrols-0.2.0-1-x86_64.pkg.tar.zst
+sudo pacman -U https://scarlettrols.marcus-universe.com/dl/scarlettrols-0.2.0-1-x86_64.pkg.tar.zst
 # 或自行构建
 git clone https://github.com/marcus-universe/Scarlettrols.git && cd Scarlettrols/packaging/arch && makepkg -si
 ```
@@ -91,7 +91,7 @@ bun install
 bun tauri build          # 软件包位于 src-tauri/target/release/bundle/
 ```
 
-Tauri 2 的构建依赖 (WebKitGTK 4.1、libayatana-appindicator、librsvg、alsa-lib、Rust) 已按发行版列在[下载页面](https://marcus-universe.github.io/Scarlettrols/zh/download)。
+Tauri 2 的构建依赖 (WebKitGTK 4.1、libayatana-appindicator、librsvg、alsa-lib、Rust) 已按发行版列在[下载页面](https://scarlettrols.marcus-universe.com/zh/download)。
 
 ## 使用
 

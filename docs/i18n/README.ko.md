@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://marcus-universe.github.io/Scarlettrols/ko/">웹사이트</a> ·
-  <a href="https://marcus-universe.github.io/Scarlettrols/ko/download">다운로드</a> ·
-  <a href="https://marcus-universe.github.io/Scarlettrols/ko/docs">문서</a>
+  <a href="https://scarlettrols.marcus-universe.com/ko/">웹사이트</a> ·
+  <a href="https://scarlettrols.marcus-universe.com/ko/download">다운로드</a> ·
+  <a href="https://scarlettrols.marcus-universe.com/ko/docs">문서</a>
 </p>
 
 <p align="center">
@@ -70,12 +70,12 @@
 
 ## 설치
 
-모든 [릴리스](https://github.com/marcus-universe/Scarlettrols/releases)에 Debian/Ubuntu용 (`.deb`), Fedora/openSUSE용 (`.rpm`), **Arch Linux**용 (`.pkg.tar.zst`, 네이티브 – FUSE 불필요) 패키지와 AppImage가 첨부되어 있습니다. [다운로드 페이지](https://marcus-universe.github.io/Scarlettrols/ko/download)에서 사용 중인 배포판에 맞는 명령을 확인할 수 있습니다.
+모든 [릴리스](https://github.com/marcus-universe/Scarlettrols/releases)에 Debian/Ubuntu용 (`.deb`), Fedora/openSUSE용 (`.rpm`), **Arch Linux**용 (`.pkg.tar.zst`, 네이티브 – FUSE 불필요) 패키지와 AppImage가 첨부되어 있습니다. [다운로드 페이지](https://scarlettrols.marcus-universe.com/ko/download)에서 사용 중인 배포판에 맞는 명령을 확인할 수 있습니다.
 
 **Arch Linux / CachyOS / EndeavourOS / Manjaro** (AUR에는 없음):
 
 ```sh
-sudo pacman -U https://github.com/marcus-universe/Scarlettrols/releases/download/v0.2.0/scarlettrols-0.2.0-1-x86_64.pkg.tar.zst
+sudo pacman -U https://scarlettrols.marcus-universe.com/dl/scarlettrols-0.2.0-1-x86_64.pkg.tar.zst
 # 또는 직접 빌드
 git clone https://github.com/marcus-universe/Scarlettrols.git && cd Scarlettrols/packaging/arch && makepkg -si
 ```
@@ -91,7 +91,7 @@ bun install
 bun tauri build          # 패키지는 src-tauri/target/release/bundle/ 에 생성
 ```
 
-Tauri 2의 빌드 의존성 (WebKitGTK 4.1, libayatana-appindicator, librsvg, alsa-lib, Rust)은 배포판별로 [다운로드 페이지](https://marcus-universe.github.io/Scarlettrols/ko/download)에 정리되어 있습니다.
+Tauri 2의 빌드 의존성 (WebKitGTK 4.1, libayatana-appindicator, librsvg, alsa-lib, Rust)은 배포판별로 [다운로드 페이지](https://scarlettrols.marcus-universe.com/ko/download)에 정리되어 있습니다.
 
 ## 사용법
 

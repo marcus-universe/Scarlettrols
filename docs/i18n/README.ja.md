@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://marcus-universe.github.io/Scarlettrols/ja/">ウェブサイト</a> ·
-  <a href="https://marcus-universe.github.io/Scarlettrols/ja/download">ダウンロード</a> ·
-  <a href="https://marcus-universe.github.io/Scarlettrols/ja/docs">ドキュメント</a>
+  <a href="https://scarlettrols.marcus-universe.com/ja/">ウェブサイト</a> ·
+  <a href="https://scarlettrols.marcus-universe.com/ja/download">ダウンロード</a> ·
+  <a href="https://scarlettrols.marcus-universe.com/ja/docs">ドキュメント</a>
 </p>
 
 <p align="center">
@@ -70,12 +70,12 @@
 
 ## インストール
 
-各[リリース](https://github.com/marcus-universe/Scarlettrols/releases)には、Debian/Ubuntu 用 (`.deb`)、Fedora/openSUSE 用 (`.rpm`)、**Arch Linux** 用 (`.pkg.tar.zst`、ネイティブ – FUSE 不要) のパッケージと AppImage が添付されています。[ダウンロードページ](https://marcus-universe.github.io/Scarlettrols/ja/download)では、お使いのディストリビューション向けのコマンドを確認できます。
+各[リリース](https://github.com/marcus-universe/Scarlettrols/releases)には、Debian/Ubuntu 用 (`.deb`)、Fedora/openSUSE 用 (`.rpm`)、**Arch Linux** 用 (`.pkg.tar.zst`、ネイティブ – FUSE 不要) のパッケージと AppImage が添付されています。[ダウンロードページ](https://scarlettrols.marcus-universe.com/ja/download)では、お使いのディストリビューション向けのコマンドを確認できます。
 
 **Arch Linux / CachyOS / EndeavourOS / Manjaro** (AUR にはありません):
 
 ```sh
-sudo pacman -U https://github.com/marcus-universe/Scarlettrols/releases/download/v0.2.0/scarlettrols-0.2.0-1-x86_64.pkg.tar.zst
+sudo pacman -U https://scarlettrols.marcus-universe.com/dl/scarlettrols-0.2.0-1-x86_64.pkg.tar.zst
 # または自分でビルド
 git clone https://github.com/marcus-universe/Scarlettrols.git && cd Scarlettrols/packaging/arch && makepkg -si
 ```
@@ -91,7 +91,7 @@ bun install
 bun tauri build          # パッケージは src-tauri/target/release/bundle/ に出力
 ```
 
-Tauri 2 のビルド依存関係 (WebKitGTK 4.1、libayatana-appindicator、librsvg、alsa-lib、Rust) は、ディストリビューション別に[ダウンロードページ](https://marcus-universe.github.io/Scarlettrols/ja/download)に掲載しています。
+Tauri 2 のビルド依存関係 (WebKitGTK 4.1、libayatana-appindicator、librsvg、alsa-lib、Rust) は、ディストリビューション別に[ダウンロードページ](https://scarlettrols.marcus-universe.com/ja/download)に掲載しています。
 
 ## 使い方
 

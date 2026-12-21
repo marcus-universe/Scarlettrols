@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://marcus-universe.github.io/Scarlettrols/">Website</a> ·
-  <a href="https://marcus-universe.github.io/Scarlettrols/en/download">Download</a> ·
-  <a href="https://marcus-universe.github.io/Scarlettrols/en/docs">Docs</a>
+  <a href="https://scarlettrols.marcus-universe.com/">Website</a> ·
+  <a href="https://scarlettrols.marcus-universe.com/en/download">Download</a> ·
+  <a href="https://scarlettrols.marcus-universe.com/en/docs">Docs</a>
 </p>
 
 <p align="center">
@@ -70,12 +70,12 @@ Tested on hardware: **Scarlett 18i20 3rd Gen**. All other models are implemented
 
 ## Installation
 
-Each [release](https://github.com/marcus-universe/Scarlettrols/releases) has packages for Debian/Ubuntu (`.deb`), Fedora/openSUSE (`.rpm`), **Arch Linux** (`.pkg.tar.zst`, native – no FUSE needed) and an AppImage. The [download page](https://marcus-universe.github.io/Scarlettrols/en/download) has the command for your distribution.
+Each [release](https://github.com/marcus-universe/Scarlettrols/releases) has packages for Debian/Ubuntu (`.deb`), Fedora/openSUSE (`.rpm`), **Arch Linux** (`.pkg.tar.zst`, native – no FUSE needed) and an AppImage. The [download page](https://scarlettrols.marcus-universe.com/en/download) has the command for your distribution.
 
 **Arch Linux / CachyOS / EndeavourOS / Manjaro** (not on the AUR):
 
 ```sh
-sudo pacman -U https://github.com/marcus-universe/Scarlettrols/releases/download/v0.2.0/scarlettrols-0.2.0-1-x86_64.pkg.tar.zst
+sudo pacman -U https://scarlettrols.marcus-universe.com/dl/scarlettrols-0.2.0-1-x86_64.pkg.tar.zst
 # or build it yourself
 git clone https://github.com/marcus-universe/Scarlettrols.git && cd Scarlettrols/packaging/arch && makepkg -si
 ```
@@ -91,7 +91,7 @@ bun install
 bun tauri build          # packages in src-tauri/target/release/bundle/
 ```
 
-Tauri 2 build dependencies (WebKitGTK 4.1, libayatana-appindicator, librsvg, alsa-lib, Rust) are listed per distribution on the [download page](https://marcus-universe.github.io/Scarlettrols/en/download).
+Tauri 2 build dependencies (WebKitGTK 4.1, libayatana-appindicator, librsvg, alsa-lib, Rust) are listed per distribution on the [download page](https://scarlettrols.marcus-universe.com/en/download).
 
 ## Usage
 
